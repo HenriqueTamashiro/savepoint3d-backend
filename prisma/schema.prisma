@@ -4,17 +4,70 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/database"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
+enum PostType {
+  FIGURE
+  ARTICLE
+  VIDEO
+  PROJECT
+  PRODUCT
+  CATEGORY
+}
+
+enum ItemType {
+  FEATURED
+  CATEGORIES
+  CUSTOM
+}
+
 model User {
-  id      String  @id @default(ulid())
-  user    String
-  role    String
+  id             String @id @default(ulid())
+  user           String @unique
+  role           String
   hashedPassword String
+
+  posts Posts[]
+}
+
+model Posts {
+  id        String   @id @default(uuid())
+  authorId  String
+  title     String
+  content   String?
+  type      PostType
+  tag       String?
+  imageUrl  String?
+  url       String?
+  show      Boolean?
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+
+  author User       @relation(fields: [authorId], references: [id])
+  items  PostItem[]
+}
+
+model PostItem {
+  id            String  @id @default(uuid())
+  postId        String
+  category      String
+  categoryLabel String?
+  name          String?
+  scale         String?
+  material      String?
+  price         Decimal
+  tag           String?
+  stock         Int?
+  imageUrl      String?
+  alt           String?
+  location      ItemType?
+
+  post Posts @relation(fields: [postId], references: [id], onDelete: Cascade)
 }
