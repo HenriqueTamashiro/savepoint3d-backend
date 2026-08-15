@@ -66,6 +66,7 @@ jobs:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_KEY }}
+          command_timeout: 20m
           script: |
             set -euo pipefail
 
@@ -102,9 +103,8 @@ jobs:
             npm --version
 
             mkdir -p uploads
-            npm ci
+            npm ci --omit=dev
             npx prisma migrate deploy
-            npm prune --omit=dev
 
             sudo systemctl restart "${{ env.APP_NAME }}"
             sudo systemctl is-active --quiet "${{ env.APP_NAME }}"
