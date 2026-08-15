@@ -1,4 +1,4 @@
-name: Deployment-CRUD-Project-
+name: Deployment-SavePoint3D
 
 on:
   push:
@@ -13,7 +13,7 @@ jobs:
   deployment:
     runs-on: ubuntu-latest
     environment: master
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     env:
       NODE_VERSION: 24
@@ -50,8 +50,8 @@ jobs:
             dist \
             prisma
 
-      - name: Upload e release
-        uses: appleboy/scp-action@v0.1.7
+      - name: Upload release to VM
+        uses: appleboy/scp-action@v1
         with:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
@@ -59,8 +59,10 @@ jobs:
           source: ${{ env.RELEASE_NAME }}
           target: /tmp
           overwrite: true
+          timeout: 60s
+          command_timeout: 2m
 
-      - name: Deploy da aplicação
+      - name: Deploy backend on VM
         uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.VM_HOST }}
@@ -72,6 +74,7 @@ jobs:
 
             APP_PATH="$HOME/${{ env.APP_DIR }}"
             RELEASE_PATH="/tmp/${{ env.RELEASE_NAME }}"
+            DEPENDENCY_KEY_PATH="$APP_PATH/.production-dependencies.key"
 
             mkdir -p "$APP_PATH"
             tar -xzf "$RELEASE_PATH" -C "$APP_PATH"
@@ -91,19 +94,28 @@ jobs:
             fi
 
             command -v node >/dev/null 2>&1 || {
-              echo "Node.js não está instalado ou disponível no PATH do usuário remoto."
+              echo "Node.js is not installed or available in the remote user's PATH."
               exit 1
             }
             command -v npm >/dev/null 2>&1 || {
-              echo "npm não está instalado. Instale o Node.js ${{ env.NODE_VERSION }} na VM ou configure o NVM em $HOME/.nvm."
+              echo "npm is not installed. Install Node.js ${{ env.NODE_VERSION }} or configure NVM in $HOME/.nvm."
               exit 1
             }
 
             node --version
             npm --version
 
+            CURRENT_DEPENDENCY_KEY="$(node --version):$(sha256sum package-lock.json | awk '{print $1}')"
+            INSTALLED_DEPENDENCY_KEY="$(cat "$DEPENDENCY_KEY_PATH" 2>/dev/null || true)"
+
+            if [ ! -d node_modules ] || [ "$CURRENT_DEPENDENCY_KEY" != "$INSTALLED_DEPENDENCY_KEY" ]; then
+              npm ci --omit=dev --no-audit --no-fund --prefer-offline
+              printf '%s\n' "$CURRENT_DEPENDENCY_KEY" > "$DEPENDENCY_KEY_PATH"
+            else
+              echo "Production dependencies are unchanged; reusing node_modules."
+            fi
+
             mkdir -p uploads
-            npm ci --omit=dev
             npx prisma migrate deploy
 
             sudo systemctl restart "${{ env.APP_NAME }}"
