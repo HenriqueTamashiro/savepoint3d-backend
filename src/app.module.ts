@@ -1,13 +1,25 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { UserService } from './modules/users/users.service';
-import { PrismaService } from './database/prisma.service';
+import { DataBaseModule } from './database/database.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { PostController } from './modules/posts/post.controller';
 import { PostService } from './modules/posts/posts.service';
+import { UserService } from './modules/users/user.service';
+import { OrdersController } from './modules/orders/orders.controller';
+import { OrdersService } from './modules/orders/orders.service';
+import { UploadsController } from './modules/uploads/uploads.controller';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService, UserService, PostService, PrismaService],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    DataBaseModule,
+    AuthModule,
+  ],
+  controllers: [AppController, PostController, OrdersController, UploadsController],
+  providers: [AppService, UserService, PostService, OrdersService],
 })
 export class AppModule {}

@@ -1,63 +1,90 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
-import { ItemType, PostType } from '../../generated/prisma/enums';
+import { PostType } from '../../generated/prisma/enums';
+import type { CreatePostItemsDto } from './dto/create-post-items.dto';
+import type { SavePostDto } from './dto/save-post.dto';
 
 @Injectable()
 export class PostService {
   constructor(private prisma: PrismaService) {}
 
+  async showPublicPosts(filters: { type?: PostType; category?: string }) {
+    return this.prisma.posts.findMany({
+      where: {
+        type: filters.type,
+        tag: filters.category,
+      },
+      orderBy: {
+        createdAt: 'asc',
+      },
+    });
+  }
+
+  async showPublicPostItems(category?: string) {
+    return this.prisma.postItem.findMany({
+      where: {
+        category,
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+  }
+
   async postUser(
-    user: string,
-    data: {
-      title: string;
-      content: string;
-      type: PostType;
-      tag: string;
-      imageUrl: string;
-    },
+    authenticatedUserId: string,
+    data: SavePostDto,
   ) {
     return this.prisma.posts.create({
       data: {
-        author: { connect: { user } },
+        author: {
+          connect: {
+            id: authenticatedUserId,
+          },
+        },
         title: data.title,
         content: data.content,
         type: data.type,
         tag: data.tag,
         imageUrl: data.imageUrl,
+        url: data.url,
+        show: data.show,
+      },
+    });
+  }
+
+  async updatePost(postId: string, data: SavePostDto) {
+    const post = await this.prisma.posts.findUnique({ where: { id: postId } });
+    if (!post) throw new NotFoundException('Post não encontrado');
+
+    return this.prisma.posts.update({
+      where: { id: postId },
+      data: {
+        title: data.title,
+        content: data.content,
+        type: data.type,
+        tag: data.tag,
+        imageUrl: data.imageUrl,
+        url: data.url,
+        show: data.show,
       },
     });
   }
 
   async createPostItems(
-    user: string,
+    authenticatedUserId: string,
     postId: string,
-    data: {
-      items: {
-        category: string;
-        categoryLabel?: string;
-        name?: string;
-        scale?: string;
-        material?: string;
-        price: string;
-        tag?: string;
-        stock?: number;
-        imageUrl?: string;
-        alt?: string;
-        location?: ItemType;
-      }[];
-    },
+    data: CreatePostItemsDto,
   ) {
     const searchPost = await this.prisma.posts.findFirst({
       where: {
         id: postId,
-        author: { user },
+        authorId: authenticatedUserId,
       },
     });
 
     if (!searchPost) {
-      throw new NotFoundException(
-        `Post "${postId}" não encontrado para o usuário "${user}".`,
-      );
+      throw new NotFoundException('Post não encontrado');
     }
 
     return this.prisma.posts.update({
@@ -97,6 +124,7 @@ export class PostService {
           },
         },
       },
+      orderBy: { createdAt: 'desc' },
     });
   }
 
@@ -104,6 +132,9 @@ export class PostService {
     return this.prisma.posts.findMany({
       where: {
         author: { user },
+      },
+      orderBy: {
+        createdAt: 'asc',
       },
     });
   }

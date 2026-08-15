@@ -28,3 +28,24 @@ export const ItemType = {
 } as const
 
 export type ItemType = (typeof ItemType)[keyof typeof ItemType]
+
+
+export const RolesTypes = {
+  USER: 'USER',
+  MOD: 'MOD',
+  ADMIN: 'ADMIN'
+} as const
+
+export type RolesTypes = (typeof RolesTypes)[keyof typeof RolesTypes]
+
+
+export const OrderStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  PRODUCING: 'PRODUCING',
+  SHIPPED: 'SHIPPED',
+  DELIVERED: 'DELIVERED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]

@@ -32,3 +32,13 @@ export type Posts = Prisma.PostsModel
  * 
  */
 export type PostItem = Prisma.PostItemModel
+/**
+ * Model Order
+ * 
+ */
+export type Order = Prisma.OrderModel
+/**
+ * Model OrderItem
+ * 
+ */
+export type OrderItem = Prisma.OrderItemModel

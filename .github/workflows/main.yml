@@ -1,0 +1,88 @@
+name: Deployment-CRUD-Project-
+
+on:
+  push:
+    branches:
+      - master
+
+concurrency:
+  group: production
+  cancel-in-progress: true
+
+jobs:
+  deployment:
+    runs-on: ubuntu-latest
+    environment: master
+    timeout-minutes: 15
+
+    env:
+      NODE_VERSION: 24
+      APP_NAME: SavePoint3D
+      APP_DIR: SavePoint3D
+      RELEASE_NAME: release.tgz
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Build
+        run: npm run build
+
+      - name: Package application
+        run: |
+          tar -czf "${{ env.RELEASE_NAME }}" \
+            package.json \
+            package-lock.json \
+            prisma.config.ts \
+            dist \
+            prisma
+
+      - name: Upload e release
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          source: ${{ env.RELEASE_NAME }}
+          target: /tmp
+          overwrite: true
+
+      - name: Deploy da aplicação
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: |
+            set -euo pipefail
+
+            APP_PATH="$HOME/${{ env.APP_DIR }}"
+            RELEASE_PATH="/tmp/${{ env.RELEASE_NAME }}"
+
+            mkdir -p "$APP_PATH"
+            tar -xzf "$RELEASE_PATH" -C "$APP_PATH"
+            rm -f "$RELEASE_PATH"
+
+            cd "$APP_PATH"
+
+            test -f .env
+            mkdir -p uploads
+            npm ci
+            npx prisma migrate deploy
+            npm prune --omit=dev
+
+            sudo systemctl restart "${{ env.APP_NAME }}"
+            sudo systemctl is-active --quiet "${{ env.APP_NAME }}"

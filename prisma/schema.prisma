@@ -28,13 +28,29 @@ enum ItemType {
   CUSTOM
 }
 
+enum RolesTypes {
+  USER
+  MOD
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PRODUCING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
 model User {
-  id             String @id @default(ulid())
-  user           String @unique
-  role           String
+  id             String     @id @default(ulid())
+  user           String     @unique
+  role           RolesTypes @default(USER)
   hashedPassword String
 
   posts Posts[]
+  orders Order[]
 }
 
 model Posts {
@@ -48,14 +64,14 @@ model Posts {
   url       String?
   show      Boolean?
   createdAt DateTime @default(now())
-  updateAt  DateTime @updatedAt
+  updatedAt DateTime @updatedAt
 
   author User       @relation(fields: [authorId], references: [id])
   items  PostItem[]
 }
 
 model PostItem {
-  id            String  @id @default(uuid())
+  id            String    @id @default(uuid())
   postId        String
   category      String
   categoryLabel String?
@@ -68,6 +84,41 @@ model PostItem {
   imageUrl      String?
   alt           String?
   location      ItemType?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
 
   post Posts @relation(fields: [postId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+}
+
+model Order {
+  id        String      @id @default(uuid())
+  userId    String
+  status    OrderStatus @default(PENDING)
+  subtotal  Decimal
+  discount  Decimal     @default(0)
+  total     Decimal
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  user  User        @relation(fields: [userId], references: [id])
+  items OrderItem[]
+
+  @@index([userId, createdAt])
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String
+  productId String
+  name      String
+  imageUrl  String?
+  unitPrice Decimal
+  quantity  Int
+  lineTotal Decimal
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product PostItem @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
 }

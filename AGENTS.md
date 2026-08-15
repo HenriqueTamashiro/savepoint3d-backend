@@ -107,3 +107,7 @@ a explicação deve incluir:
 - Em `/users/henrique/posts`, o valor capturado é `henrique`.
 - `@Param('user')` lê exatamente o parâmetro chamado `user`.
 - O nome dentro de `@Param('user')` precisa corresponder ao nome declarado como `:user`.
+
+## Contexto operacional do PostgreSQL
+
+Antes de trabalhar na configuração de Docker, PostgreSQL, roles, permissões, Prisma ou conexão do backend, leia integralmente `docs/contexto-postgresql-docker-codex.md`. Esse arquivo registra o estado atual, as decisões de segurança, os comandos já executados e as pendências. Nunca copie senhas reais para documentação, logs ou respostas.
