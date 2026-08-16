@@ -21,8 +21,9 @@ export class AuthService {
   ) {}
 
   async register(dto: RegisterDTO) {
+    const userLower = dto.user.toLowerCase();
     const usedUser = await this.prismaService.user.findUnique({
-      where: { user: dto.user },
+      where: { user: userLower },
     });
 
     if (usedUser) {
@@ -45,9 +46,10 @@ export class AuthService {
   }
 
   async login(dto: LoginDTO) {
+    const userLower = dto.user.toLowerCase();
     const user = await this.prismaService.user.findUnique({
       where: {
-        user: dto.user,
+        user: userLower,
       },
     });
 
