@@ -1,0 +1,100 @@
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import * as argon2 from 'argon2';
+import { randomUUID } from 'crypto';
+import { PrismaService } from '../../database/prisma.service';
+import { PostType, RolesTypes } from '../../generated/prisma/enums';
+import type { CreateAdminProductDto, UpdateAdminProductDto } from './dto/admin-product.dto';
+import type { UpdateAdminUserDto } from './dto/admin-user.dto';
+import type { UpdateAdminOrderDto } from './dto/admin-order.dto';
+
+@Injectable()
+export class AdminService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  listProducts() {
+    return this.prisma.postItem.findMany({
+      include: { post: { select: { id: true, title: true } } },
+      orderBy: { updatedAt: 'desc' },
+    });
+  }
+
+  async createProduct(adminId: string, dto: CreateAdminProductDto) {
+    let postId = dto.postId;
+    if (postId) {
+      const post = await this.prisma.posts.findUnique({ where: { id: postId } });
+      if (!post) throw new NotFoundException('Post do catálogo não encontrado');
+    } else {
+      const catalog = await this.prisma.posts.findFirst({ where: { type: PostType.PRODUCT }, orderBy: { createdAt: 'asc' } });
+      postId = catalog?.id;
+    }
+
+    if (!postId) {
+      const catalog = await this.prisma.posts.create({
+        data: { authorId: adminId, title: 'Catálogo de produtos', content: 'Produtos disponíveis na Save Point3D.', type: PostType.PRODUCT, tag: 'CATALOGO', show: true },
+      });
+      postId = catalog.id;
+    }
+    return this.prisma.postItem.create({ data: { ...dto, postId }, include: { post: { select: { id: true, title: true } } } });
+  }
+
+  async updateProduct(productId: string, dto: UpdateAdminProductDto) {
+    const product = await this.prisma.postItem.findUnique({ where: { id: productId } });
+    if (!product) throw new NotFoundException('Produto não encontrado');
+    return this.prisma.postItem.update({ where: { id: productId }, data: dto, include: { post: { select: { id: true, title: true } } } });
+  }
+
+  async removeProduct(productId: string) {
+    const product = await this.prisma.postItem.findUnique({ where: { id: productId } });
+    if (!product) throw new NotFoundException('Produto não encontrado');
+    return this.prisma.postItem.update({ where: { id: productId }, data: { active: false } });
+  }
+
+  listUsers() {
+    return this.prisma.user.findMany({
+      where: { deletedAt: null },
+      select: { id: true, user: true, role: true, blocked: true, _count: { select: { orders: true, posts: true } } },
+      orderBy: { user: 'asc' },
+    });
+  }
+
+  async updateUser(adminId: string, userId: string, dto: UpdateAdminUserDto) {
+    const current = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!current || current.deletedAt) throw new NotFoundException('Usuário não encontrado');
+    if (adminId === userId && (dto.blocked === true || (dto.role && dto.role !== RolesTypes.ADMIN))) {
+      throw new BadRequestException('Você não pode bloquear ou remover seu próprio acesso administrativo');
+    }
+    if (dto.user && dto.user !== current.user) {
+      const duplicate = await this.prisma.user.findUnique({ where: { user: dto.user } });
+      if (duplicate) throw new ConflictException('Nome de usuário indisponível');
+    }
+    return this.prisma.user.update({
+      where: { id: userId },
+      data: { user: dto.user, role: dto.role, blocked: dto.blocked, hashedPassword: dto.password ? await argon2.hash(dto.password) : undefined },
+      select: { id: true, user: true, role: true, blocked: true },
+    });
+  }
+
+  async deleteUser(adminId: string, userId: string) {
+    if (adminId === userId) throw new BadRequestException('Você não pode excluir sua própria conta');
+    const current = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!current || current.deletedAt) throw new NotFoundException('Usuário não encontrado');
+    return this.prisma.user.update({
+      where: { id: userId },
+      data: { user: `deleted_${userId}`, hashedPassword: await argon2.hash(randomUUID()), role: RolesTypes.USER, blocked: true, deletedAt: new Date() },
+      select: { id: true, deletedAt: true },
+    });
+  }
+
+  listOrders() {
+    return this.prisma.order.findMany({
+      include: { user: { select: { id: true, user: true } }, items: true },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  async updateOrder(orderId: string, dto: UpdateAdminOrderDto) {
+    const order = await this.prisma.order.findUnique({ where: { id: orderId } });
+    if (!order) throw new NotFoundException('Pedido não encontrado');
+    return this.prisma.order.update({ where: { id: orderId }, data: { status: dto.status }, include: { user: { select: { id: true, user: true } }, items: true } });
+  }
+}

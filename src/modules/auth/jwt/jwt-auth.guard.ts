@@ -33,10 +33,12 @@ export class JwtAuthGuard implements CanActivate {
       const payload = await this.jwtService.verifyAsync<JwtPayload>(token);
       const user = await this.prismaService.user.findUnique({
         where: { id: payload.sub },
-        select: { id: true, user: true, role: true },
+        select: { id: true, user: true, role: true, blocked: true, deletedAt: true },
       });
 
-      if (!user) throw new UnauthorizedException();
+      if (!user || user.blocked || user.deletedAt) {
+        throw new UnauthorizedException();
+      }
 
       request.user = {
         sub: user.id,

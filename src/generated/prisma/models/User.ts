@@ -29,6 +29,8 @@ export type UserMinAggregateOutputType = {
   user: string | null
   role: $Enums.RolesTypes | null
   hashedPassword: string | null
+  blocked: boolean | null
+  deletedAt: Date | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -36,6 +38,8 @@ export type UserMaxAggregateOutputType = {
   user: string | null
   role: $Enums.RolesTypes | null
   hashedPassword: string | null
+  blocked: boolean | null
+  deletedAt: Date | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -43,6 +47,8 @@ export type UserCountAggregateOutputType = {
   user: number
   role: number
   hashedPassword: number
+  blocked: number
+  deletedAt: number
   _all: number
 }
 
@@ -52,6 +58,8 @@ export type UserMinAggregateInputType = {
   user?: true
   role?: true
   hashedPassword?: true
+  blocked?: true
+  deletedAt?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -59,6 +67,8 @@ export type UserMaxAggregateInputType = {
   user?: true
   role?: true
   hashedPassword?: true
+  blocked?: true
+  deletedAt?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -66,6 +76,8 @@ export type UserCountAggregateInputType = {
   user?: true
   role?: true
   hashedPassword?: true
+  blocked?: true
+  deletedAt?: true
   _all?: true
 }
 
@@ -146,6 +158,8 @@ export type UserGroupByOutputType = {
   user: string
   role: $Enums.RolesTypes
   hashedPassword: string
+  blocked: boolean
+  deletedAt: Date | null
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -174,6 +188,8 @@ export type UserWhereInput = {
   user?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRolesTypesFilter<"User"> | $Enums.RolesTypes
   hashedPassword?: Prisma.StringFilter<"User"> | string
+  blocked?: Prisma.BoolFilter<"User"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   posts?: Prisma.PostsListRelationFilter
   orders?: Prisma.OrderListRelationFilter
 }
@@ -183,6 +199,8 @@ export type UserOrderByWithRelationInput = {
   user?: Prisma.SortOrder
   role?: Prisma.SortOrder
   hashedPassword?: Prisma.SortOrder
+  blocked?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   posts?: Prisma.PostsOrderByRelationAggregateInput
   orders?: Prisma.OrderOrderByRelationAggregateInput
 }
@@ -195,6 +213,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   role?: Prisma.EnumRolesTypesFilter<"User"> | $Enums.RolesTypes
   hashedPassword?: Prisma.StringFilter<"User"> | string
+  blocked?: Prisma.BoolFilter<"User"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   posts?: Prisma.PostsListRelationFilter
   orders?: Prisma.OrderListRelationFilter
 }, "id" | "user">
@@ -204,6 +224,8 @@ export type UserOrderByWithAggregationInput = {
   user?: Prisma.SortOrder
   role?: Prisma.SortOrder
   hashedPassword?: Prisma.SortOrder
+  blocked?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -217,6 +239,8 @@ export type UserScalarWhereWithAggregatesInput = {
   user?: Prisma.StringWithAggregatesFilter<"User"> | string
   role?: Prisma.EnumRolesTypesWithAggregatesFilter<"User"> | $Enums.RolesTypes
   hashedPassword?: Prisma.StringWithAggregatesFilter<"User"> | string
+  blocked?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
 }
 
 export type UserCreateInput = {
@@ -224,6 +248,8 @@ export type UserCreateInput = {
   user: string
   role?: $Enums.RolesTypes
   hashedPassword: string
+  blocked?: boolean
+  deletedAt?: Date | string | null
   posts?: Prisma.PostsCreateNestedManyWithoutAuthorInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
 }
@@ -233,6 +259,8 @@ export type UserUncheckedCreateInput = {
   user: string
   role?: $Enums.RolesTypes
   hashedPassword: string
+  blocked?: boolean
+  deletedAt?: Date | string | null
   posts?: Prisma.PostsUncheckedCreateNestedManyWithoutAuthorInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
 }
@@ -242,6 +270,8 @@ export type UserUpdateInput = {
   user?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
   hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   posts?: Prisma.PostsUpdateManyWithoutAuthorNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
 }
@@ -251,6 +281,8 @@ export type UserUncheckedUpdateInput = {
   user?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
   hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   posts?: Prisma.PostsUncheckedUpdateManyWithoutAuthorNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -260,6 +292,8 @@ export type UserCreateManyInput = {
   user: string
   role?: $Enums.RolesTypes
   hashedPassword: string
+  blocked?: boolean
+  deletedAt?: Date | string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -267,6 +301,8 @@ export type UserUpdateManyMutationInput = {
   user?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
   hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -274,6 +310,8 @@ export type UserUncheckedUpdateManyInput = {
   user?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
   hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -281,6 +319,8 @@ export type UserCountOrderByAggregateInput = {
   user?: Prisma.SortOrder
   role?: Prisma.SortOrder
   hashedPassword?: Prisma.SortOrder
+  blocked?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -288,6 +328,8 @@ export type UserMaxOrderByAggregateInput = {
   user?: Prisma.SortOrder
   role?: Prisma.SortOrder
   hashedPassword?: Prisma.SortOrder
+  blocked?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -295,6 +337,8 @@ export type UserMinOrderByAggregateInput = {
   user?: Prisma.SortOrder
   role?: Prisma.SortOrder
   hashedPassword?: Prisma.SortOrder
+  blocked?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -308,6 +352,14 @@ export type StringFieldUpdateOperationsInput = {
 
 export type EnumRolesTypesFieldUpdateOperationsInput = {
   set?: $Enums.RolesTypes
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type UserCreateNestedOneWithoutPostsInput = {
@@ -343,6 +395,8 @@ export type UserCreateWithoutPostsInput = {
   user: string
   role?: $Enums.RolesTypes
   hashedPassword: string
+  blocked?: boolean
+  deletedAt?: Date | string | null
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
 }
 
@@ -351,6 +405,8 @@ export type UserUncheckedCreateWithoutPostsInput = {
   user: string
   role?: $Enums.RolesTypes
   hashedPassword: string
+  blocked?: boolean
+  deletedAt?: Date | string | null
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -375,6 +431,8 @@ export type UserUpdateWithoutPostsInput = {
   user?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
   hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
 }
 
@@ -383,6 +441,8 @@ export type UserUncheckedUpdateWithoutPostsInput = {
   user?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
   hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -391,6 +451,8 @@ export type UserCreateWithoutOrdersInput = {
   user: string
   role?: $Enums.RolesTypes
   hashedPassword: string
+  blocked?: boolean
+  deletedAt?: Date | string | null
   posts?: Prisma.PostsCreateNestedManyWithoutAuthorInput
 }
 
@@ -399,6 +461,8 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   user: string
   role?: $Enums.RolesTypes
   hashedPassword: string
+  blocked?: boolean
+  deletedAt?: Date | string | null
   posts?: Prisma.PostsUncheckedCreateNestedManyWithoutAuthorInput
 }
 
@@ -423,6 +487,8 @@ export type UserUpdateWithoutOrdersInput = {
   user?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
   hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   posts?: Prisma.PostsUpdateManyWithoutAuthorNestedInput
 }
 
@@ -431,6 +497,8 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   user?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
   hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   posts?: Prisma.PostsUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
@@ -479,6 +547,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   user?: boolean
   role?: boolean
   hashedPassword?: boolean
+  blocked?: boolean
+  deletedAt?: boolean
   posts?: boolean | Prisma.User$postsArgs<ExtArgs>
   orders?: boolean | Prisma.User$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -489,6 +559,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   user?: boolean
   role?: boolean
   hashedPassword?: boolean
+  blocked?: boolean
+  deletedAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -496,6 +568,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   user?: boolean
   role?: boolean
   hashedPassword?: boolean
+  blocked?: boolean
+  deletedAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -503,9 +577,11 @@ export type UserSelectScalar = {
   user?: boolean
   role?: boolean
   hashedPassword?: boolean
+  blocked?: boolean
+  deletedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user" | "role" | "hashedPassword", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user" | "role" | "hashedPassword" | "blocked" | "deletedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   posts?: boolean | Prisma.User$postsArgs<ExtArgs>
   orders?: boolean | Prisma.User$ordersArgs<ExtArgs>
@@ -525,6 +601,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     user: string
     role: $Enums.RolesTypes
     hashedPassword: string
+    blocked: boolean
+    deletedAt: Date | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -954,6 +1032,8 @@ export interface UserFieldRefs {
   readonly user: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'RolesTypes'>
   readonly hashedPassword: Prisma.FieldRef<"User", 'String'>
+  readonly blocked: Prisma.FieldRef<"User", 'Boolean'>
+  readonly deletedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
     
 

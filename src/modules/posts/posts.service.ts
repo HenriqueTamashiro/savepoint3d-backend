@@ -24,6 +24,7 @@ export class PostService {
     return this.prisma.postItem.findMany({
       where: {
         category,
+        active: true,
       },
       orderBy: {
         createdAt: 'desc',

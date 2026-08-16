@@ -78,7 +78,9 @@ export const UserScalarFieldEnum = {
   id: 'id',
   user: 'user',
   role: 'role',
-  hashedPassword: 'hashedPassword'
+  hashedPassword: 'hashedPassword',
+  blocked: 'blocked',
+  deletedAt: 'deletedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -115,6 +117,7 @@ export const PostItemScalarFieldEnum = {
   imageUrl: 'imageUrl',
   alt: 'alt',
   location: 'location',
+  active: 'active',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

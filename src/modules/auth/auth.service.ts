@@ -48,7 +48,7 @@ export class AuthService {
       },
     });
 
-    if (!user) {
+    if (!user || user.blocked || user.deletedAt) {
       throw new UnauthorizedException('Credenciais inválidas');
     }
 

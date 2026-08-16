@@ -50,6 +50,7 @@ export type PostItemMinAggregateOutputType = {
   imageUrl: string | null
   alt: string | null
   location: $Enums.ItemType | null
+  active: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,6 +69,7 @@ export type PostItemMaxAggregateOutputType = {
   imageUrl: string | null
   alt: string | null
   location: $Enums.ItemType | null
+  active: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -86,6 +88,7 @@ export type PostItemCountAggregateOutputType = {
   imageUrl: number
   alt: number
   location: number
+  active: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -116,6 +119,7 @@ export type PostItemMinAggregateInputType = {
   imageUrl?: true
   alt?: true
   location?: true
+  active?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -134,6 +138,7 @@ export type PostItemMaxAggregateInputType = {
   imageUrl?: true
   alt?: true
   location?: true
+  active?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -152,6 +157,7 @@ export type PostItemCountAggregateInputType = {
   imageUrl?: true
   alt?: true
   location?: true
+  active?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -257,6 +263,7 @@ export type PostItemGroupByOutputType = {
   imageUrl: string | null
   alt: string | null
   location: $Enums.ItemType | null
+  active: boolean
   createdAt: Date
   updatedAt: Date
   _count: PostItemCountAggregateOutputType | null
@@ -298,6 +305,7 @@ export type PostItemWhereInput = {
   imageUrl?: Prisma.StringNullableFilter<"PostItem"> | string | null
   alt?: Prisma.StringNullableFilter<"PostItem"> | string | null
   location?: Prisma.EnumItemTypeNullableFilter<"PostItem"> | $Enums.ItemType | null
+  active?: Prisma.BoolFilter<"PostItem"> | boolean
   createdAt?: Prisma.DateTimeFilter<"PostItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PostItem"> | Date | string
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
@@ -318,6 +326,7 @@ export type PostItemOrderByWithRelationInput = {
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   alt?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
+  active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   post?: Prisma.PostsOrderByWithRelationInput
@@ -341,6 +350,7 @@ export type PostItemWhereUniqueInput = Prisma.AtLeast<{
   imageUrl?: Prisma.StringNullableFilter<"PostItem"> | string | null
   alt?: Prisma.StringNullableFilter<"PostItem"> | string | null
   location?: Prisma.EnumItemTypeNullableFilter<"PostItem"> | $Enums.ItemType | null
+  active?: Prisma.BoolFilter<"PostItem"> | boolean
   createdAt?: Prisma.DateTimeFilter<"PostItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PostItem"> | Date | string
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
@@ -361,6 +371,7 @@ export type PostItemOrderByWithAggregationInput = {
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   alt?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
+  active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PostItemCountOrderByAggregateInput
@@ -387,6 +398,7 @@ export type PostItemScalarWhereWithAggregatesInput = {
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"PostItem"> | string | null
   alt?: Prisma.StringNullableWithAggregatesFilter<"PostItem"> | string | null
   location?: Prisma.EnumItemTypeNullableWithAggregatesFilter<"PostItem"> | $Enums.ItemType | null
+  active?: Prisma.BoolWithAggregatesFilter<"PostItem"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PostItem"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PostItem"> | Date | string
 }
@@ -404,6 +416,7 @@ export type PostItemCreateInput = {
   imageUrl?: string | null
   alt?: string | null
   location?: $Enums.ItemType | null
+  active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   post: Prisma.PostsCreateNestedOneWithoutItemsInput
@@ -424,6 +437,7 @@ export type PostItemUncheckedCreateInput = {
   imageUrl?: string | null
   alt?: string | null
   location?: $Enums.ItemType | null
+  active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
@@ -442,6 +456,7 @@ export type PostItemUpdateInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableEnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   post?: Prisma.PostsUpdateOneRequiredWithoutItemsNestedInput
@@ -462,6 +477,7 @@ export type PostItemUncheckedUpdateInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableEnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
@@ -481,6 +497,7 @@ export type PostItemCreateManyInput = {
   imageUrl?: string | null
   alt?: string | null
   location?: $Enums.ItemType | null
+  active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -498,6 +515,7 @@ export type PostItemUpdateManyMutationInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableEnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -516,6 +534,7 @@ export type PostItemUncheckedUpdateManyInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableEnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -544,6 +563,7 @@ export type PostItemCountOrderByAggregateInput = {
   imageUrl?: Prisma.SortOrder
   alt?: Prisma.SortOrder
   location?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -567,6 +587,7 @@ export type PostItemMaxOrderByAggregateInput = {
   imageUrl?: Prisma.SortOrder
   alt?: Prisma.SortOrder
   location?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -585,6 +606,7 @@ export type PostItemMinOrderByAggregateInput = {
   imageUrl?: Prisma.SortOrder
   alt?: Prisma.SortOrder
   location?: Prisma.SortOrder
+  active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -688,6 +710,7 @@ export type PostItemCreateWithoutPostInput = {
   imageUrl?: string | null
   alt?: string | null
   location?: $Enums.ItemType | null
+  active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
@@ -706,6 +729,7 @@ export type PostItemUncheckedCreateWithoutPostInput = {
   imageUrl?: string | null
   alt?: string | null
   location?: $Enums.ItemType | null
+  active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
@@ -754,6 +778,7 @@ export type PostItemScalarWhereInput = {
   imageUrl?: Prisma.StringNullableFilter<"PostItem"> | string | null
   alt?: Prisma.StringNullableFilter<"PostItem"> | string | null
   location?: Prisma.EnumItemTypeNullableFilter<"PostItem"> | $Enums.ItemType | null
+  active?: Prisma.BoolFilter<"PostItem"> | boolean
   createdAt?: Prisma.DateTimeFilter<"PostItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PostItem"> | Date | string
 }
@@ -771,6 +796,7 @@ export type PostItemCreateWithoutOrderItemsInput = {
   imageUrl?: string | null
   alt?: string | null
   location?: $Enums.ItemType | null
+  active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   post: Prisma.PostsCreateNestedOneWithoutItemsInput
@@ -790,6 +816,7 @@ export type PostItemUncheckedCreateWithoutOrderItemsInput = {
   imageUrl?: string | null
   alt?: string | null
   location?: $Enums.ItemType | null
+  active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -823,6 +850,7 @@ export type PostItemUpdateWithoutOrderItemsInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableEnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   post?: Prisma.PostsUpdateOneRequiredWithoutItemsNestedInput
@@ -842,6 +870,7 @@ export type PostItemUncheckedUpdateWithoutOrderItemsInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableEnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -859,6 +888,7 @@ export type PostItemCreateManyPostInput = {
   imageUrl?: string | null
   alt?: string | null
   location?: $Enums.ItemType | null
+  active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -876,6 +906,7 @@ export type PostItemUpdateWithoutPostInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableEnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
@@ -894,6 +925,7 @@ export type PostItemUncheckedUpdateWithoutPostInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableEnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
@@ -912,6 +944,7 @@ export type PostItemUncheckedUpdateManyWithoutPostInput = {
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableEnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -961,6 +994,7 @@ export type PostItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   imageUrl?: boolean
   alt?: boolean
   location?: boolean
+  active?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
@@ -982,6 +1016,7 @@ export type PostItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   imageUrl?: boolean
   alt?: boolean
   location?: boolean
+  active?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
@@ -1001,6 +1036,7 @@ export type PostItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   imageUrl?: boolean
   alt?: boolean
   location?: boolean
+  active?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
@@ -1020,11 +1056,12 @@ export type PostItemSelectScalar = {
   imageUrl?: boolean
   alt?: boolean
   location?: boolean
+  active?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PostItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "postId" | "category" | "categoryLabel" | "name" | "scale" | "material" | "price" | "tag" | "stock" | "imageUrl" | "alt" | "location" | "createdAt" | "updatedAt", ExtArgs["result"]["postItem"]>
+export type PostItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "postId" | "category" | "categoryLabel" | "name" | "scale" | "material" | "price" | "tag" | "stock" | "imageUrl" | "alt" | "location" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["postItem"]>
 export type PostItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
   orderItems?: boolean | Prisma.PostItem$orderItemsArgs<ExtArgs>
@@ -1057,6 +1094,7 @@ export type $PostItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     imageUrl: string | null
     alt: string | null
     location: $Enums.ItemType | null
+    active: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["postItem"]>
@@ -1497,6 +1535,7 @@ export interface PostItemFieldRefs {
   readonly imageUrl: Prisma.FieldRef<"PostItem", 'String'>
   readonly alt: Prisma.FieldRef<"PostItem", 'String'>
   readonly location: Prisma.FieldRef<"PostItem", 'ItemType'>
+  readonly active: Prisma.FieldRef<"PostItem", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"PostItem", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PostItem", 'DateTime'>
 }

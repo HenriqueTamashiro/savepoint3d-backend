@@ -48,6 +48,8 @@ model User {
   user           String     @unique
   role           RolesTypes @default(USER)
   hashedPassword String
+  blocked        Boolean    @default(false)
+  deletedAt      DateTime?
 
   posts Posts[]
   orders Order[]
@@ -84,6 +86,7 @@ model PostItem {
   imageUrl      String?
   alt           String?
   location      ItemType?
+  active        Boolean   @default(true)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @default(now()) @updatedAt
 

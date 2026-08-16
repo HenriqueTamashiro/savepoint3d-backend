@@ -10,6 +10,8 @@ import { UserService } from './modules/users/user.service';
 import { OrdersController } from './modules/orders/orders.controller';
 import { OrdersService } from './modules/orders/orders.service';
 import { UploadsController } from './modules/uploads/uploads.controller';
+import { AdminController } from './modules/admin/admin.controller';
+import { AdminService } from './modules/admin/admin.service';
 
 @Module({
   imports: [
@@ -19,7 +21,7 @@ import { UploadsController } from './modules/uploads/uploads.controller';
     DataBaseModule,
     AuthModule,
   ],
-  controllers: [AppController, PostController, OrdersController, UploadsController],
-  providers: [AppService, UserService, PostService, OrdersService],
+  controllers: [AppController, PostController, OrdersController, UploadsController, AdminController],
+  providers: [AppService, UserService, PostService, OrdersService, AdminService],
 })
 export class AppModule {}
