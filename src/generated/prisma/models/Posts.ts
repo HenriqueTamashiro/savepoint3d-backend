@@ -515,10 +515,6 @@ export type NullableBoolFieldUpdateOperationsInput = {
   set?: boolean | null
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
 export type PostsCreateNestedOneWithoutItemsInput = {
   create?: Prisma.XOR<Prisma.PostsCreateWithoutItemsInput, Prisma.PostsUncheckedCreateWithoutItemsInput>
   connectOrCreate?: Prisma.PostsCreateOrConnectWithoutItemsInput
