@@ -1,27 +1,42 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { DataBaseModule } from './database/database.module';
 import { AuthModule } from './modules/auth/auth.module';
-import { PostController } from './modules/posts/post.controller';
-import { PostService } from './modules/posts/posts.service';
-import { UserService } from './modules/users/user.service';
-import { OrdersController } from './modules/orders/orders.controller';
-import { OrdersService } from './modules/orders/orders.service';
-import { UploadsController } from './modules/uploads/uploads.controller';
-import { AdminController } from './modules/admin/admin.controller';
-import { AdminService } from './modules/admin/admin.service';
+import { AdminModule } from './modules/admin/admin.module';
+import { OrdersModule } from './modules/orders/orders.module';
+import { PostsModule } from './modules/posts/posts.module';
+import { UploadsModule } from './modules/uploads/uploads.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    ThrottlerModule.forRoot([
+      {
+        name: 'default',
+        ttl: 60_000,
+        limit: 100,
+      },
+    ]),
     DataBaseModule,
     AuthModule,
+    PostsModule,
+    OrdersModule,
+    UploadsModule,
+    AdminModule,
   ],
-  controllers: [AppController, PostController, OrdersController, UploadsController, AdminController],
-  providers: [AppService, UserService, PostService, OrdersService, AdminService],
+  controllers: [AppController],
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
+  ],
 })
 export class AppModule {}

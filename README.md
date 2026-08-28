@@ -25,6 +25,18 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## Documentação arquitetural e de segurança
+
+A explicação completa das correções de auditoria, incluindo exemplos HTTP,
+rastreamento de dados, sintaxe NestJS/TypeScript, transações Prisma, migrations,
+segurança e testes, está em
+[`docs/correcoes-auditoria-arquitetura.md`](docs/correcoes-auditoria-arquitetura.md).
+
+O backend usa o prefixo global `/api`. Em execução normal, `DATABASE_URL` deve
+pertencer à role limitada de runtime. Operações de migration usam
+`MIGRATION_DATABASE_URL`, e `prisma migrate dev` deve usar também um banco
+isolado em `SHADOW_DATABASE_URL`. Nunca registre valores reais dessas URLs.
+
 ## Project setup
 
 ```bash

@@ -80,7 +80,7 @@ model Posts {
   tag       String?
   imageUrl  String?
   url       String?
-  show      Boolean?
+  show      Boolean  @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -96,7 +96,7 @@ model PostItem {
   name          String?
   scale         String?
   material      String?
-  price         Decimal
+  price         Decimal   @db.Decimal(12, 2)
   tag           String?
   stock         Int?
   imageUrl      String?
@@ -113,10 +113,12 @@ model PostItem {
 model Order {
   id        String      @id @default(uuid())
   userId    String
+  idempotencyKey String
   status    OrderStatus @default(PENDING)
-  subtotal  Decimal
-  discount  Decimal     @default(0)
-  total     Decimal
+  subtotal  Decimal     @db.Decimal(12, 2)
+  discount  Decimal     @default(0) @db.Decimal(12, 2)
+  total     Decimal     @db.Decimal(12, 2)
+  stockRestoredAt DateTime?
   createdAt DateTime    @default(now())
   updatedAt DateTime    @updatedAt
 
@@ -124,6 +126,7 @@ model Order {
   items OrderItem[]
 
   @@index([userId, createdAt])
+  @@unique([userId, idempotencyKey])
 }
 
 model OrderItem {
@@ -132,9 +135,9 @@ model OrderItem {
   productId String
   name      String
   imageUrl  String?
-  unitPrice Decimal
+  unitPrice Decimal @db.Decimal(12, 2)
   quantity  Int
-  lineTotal Decimal
+  lineTotal Decimal @db.Decimal(12, 2)
 
   order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
   product PostItem @relation(fields: [productId], references: [id])

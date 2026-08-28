@@ -2,19 +2,22 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import * as argon2 from 'argon2';
 import { randomUUID } from 'crypto';
 import { PrismaService } from '../../database/prisma.service';
-import { PostType, RolesTypes } from '../../generated/prisma/enums';
+import { Prisma } from '../../generated/prisma/client';
+import { OrderStatus, PostType, RolesTypes } from '../../generated/prisma/enums';
+import { pagination, type PaginationQueryDto } from '../common/dto/pagination-query.dto';
 import type { CreateAdminProductDto, UpdateAdminProductDto } from './dto/admin-product.dto';
-import type { UpdateAdminUserDto } from './dto/admin-user.dto';
 import type { UpdateAdminOrderDto } from './dto/admin-order.dto';
+import type { UpdateAdminUserDto } from './dto/admin-user.dto';
 
 @Injectable()
 export class AdminService {
   constructor(private readonly prisma: PrismaService) {}
 
-  listProducts() {
+  listProducts(query: PaginationQueryDto) {
     return this.prisma.postItem.findMany({
       include: { post: { select: { id: true, title: true } } },
       orderBy: { updatedAt: 'desc' },
+      ...pagination(query),
     });
   }
 
@@ -49,11 +52,12 @@ export class AdminService {
     return this.prisma.postItem.update({ where: { id: productId }, data: { active: false } });
   }
 
-  listUsers() {
+  listUsers(query: PaginationQueryDto) {
     return this.prisma.user.findMany({
       where: { deletedAt: null },
       select: { id: true, user: true, role: true, blocked: true, _count: { select: { orders: true, posts: true } } },
       orderBy: { user: 'asc' },
+      ...pagination(query),
     });
   }
 
@@ -63,15 +67,24 @@ export class AdminService {
     if (adminId === userId && (dto.blocked === true || (dto.role && dto.role !== RolesTypes.ADMIN))) {
       throw new BadRequestException('Você não pode bloquear ou remover seu próprio acesso administrativo');
     }
-    if (dto.user && dto.user !== current.user) {
-      const duplicate = await this.prisma.user.findUnique({ where: { user: dto.user } });
+
+    const normalizedUser = dto.user?.trim().toLowerCase();
+    if (normalizedUser && normalizedUser !== current.user) {
+      const duplicate = await this.prisma.user.findUnique({ where: { user: normalizedUser } });
       if (duplicate) throw new ConflictException('Nome de usuário indisponível');
     }
-    return this.prisma.user.update({
-      where: { id: userId },
-      data: { user: dto.user, role: dto.role, blocked: dto.blocked, hashedPassword: dto.password ? await argon2.hash(dto.password) : undefined },
-      select: { id: true, user: true, role: true, blocked: true },
-    });
+    try {
+      return await this.prisma.user.update({
+        where: { id: userId },
+        data: { user: normalizedUser, role: dto.role, blocked: dto.blocked, hashedPassword: dto.password ? await argon2.hash(dto.password) : undefined },
+        select: { id: true, user: true, role: true, blocked: true },
+      });
+    } catch (error: unknown) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        throw new ConflictException('Nome de usuário indisponível');
+      }
+      throw error;
+    }
   }
 
   async deleteUser(adminId: string, userId: string) {
@@ -85,16 +98,50 @@ export class AdminService {
     });
   }
 
-  listOrders() {
+  listOrders(query: PaginationQueryDto) {
     return this.prisma.order.findMany({
       include: { user: { select: { id: true, user: true } }, items: true },
       orderBy: { createdAt: 'desc' },
+      ...pagination(query),
     });
   }
 
   async updateOrder(orderId: string, dto: UpdateAdminOrderDto) {
-    const order = await this.prisma.order.findUnique({ where: { id: orderId } });
-    if (!order) throw new NotFoundException('Pedido não encontrado');
-    return this.prisma.order.update({ where: { id: orderId }, data: { status: dto.status }, include: { user: { select: { id: true, user: true } }, items: true } });
+    return this.prisma.$transaction(async (transaction) => {
+      const order = await transaction.order.findUnique({ where: { id: orderId }, include: { items: true } });
+      if (!order) throw new NotFoundException('Pedido não encontrado');
+      if (order.status === dto.status) {
+        return transaction.order.findUnique({ where: { id: orderId }, include: { user: { select: { id: true, user: true } }, items: true } });
+      }
+
+      const allowed: Record<OrderStatus, readonly OrderStatus[]> = {
+        PENDING: [OrderStatus.CONFIRMED, OrderStatus.CANCELLED],
+        CONFIRMED: [OrderStatus.PRODUCING, OrderStatus.CANCELLED],
+        PRODUCING: [OrderStatus.SHIPPED, OrderStatus.CANCELLED],
+        SHIPPED: [OrderStatus.DELIVERED],
+        DELIVERED: [],
+        CANCELLED: [],
+      };
+      if (!allowed[order.status].includes(dto.status)) {
+        throw new BadRequestException(`Transição inválida: ${order.status} → ${dto.status}`);
+      }
+
+      const claim = await transaction.order.updateMany({
+        where: { id: orderId, status: order.status, ...(dto.status === OrderStatus.CANCELLED ? { stockRestoredAt: null } : {}) },
+        data: { status: dto.status, ...(dto.status === OrderStatus.CANCELLED ? { stockRestoredAt: new Date() } : {}) },
+      });
+      if (claim.count !== 1) throw new ConflictException('O pedido foi alterado simultaneamente; recarregue e tente novamente');
+
+      if (dto.status === OrderStatus.CANCELLED) {
+        for (const item of order.items) {
+          await transaction.postItem.updateMany({
+            where: { id: item.productId, stock: { not: null } },
+            data: { stock: { increment: item.quantity } },
+          });
+        }
+      }
+
+      return transaction.order.findUnique({ where: { id: orderId }, include: { user: { select: { id: true, user: true } }, items: true } });
+    });
   }
 }

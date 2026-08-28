@@ -8,6 +8,7 @@ import { ConfigService } from '@nestjs/config';
 import * as argon2 from 'argon2';
 import { createHash, randomBytes } from 'crypto';
 import { PrismaService } from '../../database/prisma.service';
+import { Prisma } from '../../generated/prisma/client';
 import { LoginDTO } from './dto/login.dto';
 import { RegisterDTO } from './dto/register.dto';
 import type { JwtPayload } from './jwt/jwt-payload.interface';
@@ -37,17 +38,27 @@ export class AuthService {
 
     const hashedPassword = await argon2.hash(dto.password);
 
-    return this.prismaService.user.create({
-      data: {
-        user: userLower,
-        hashedPassword,
-      },
-      select: {
-        id: true,
-        user: true,
-        role: true,
-      },
-    });
+    try {
+      return await this.prismaService.user.create({
+        data: {
+          user: userLower,
+          hashedPassword,
+        },
+        select: {
+          id: true,
+          user: true,
+          role: true,
+        },
+      });
+    } catch (error: unknown) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Nome de usuário indisponível');
+      }
+      throw error;
+    }
   }
 
   async login(dto: LoginDTO) {
@@ -155,6 +166,8 @@ export class AuthService {
     user: string;
     role: string;
   }) {
+    await this.cleanupStaleSessions();
+
     const refreshToken = this.generateRefreshToken();
     const refreshTokenExpiresAt = this.getRefreshTokenExpiresAt();
 
@@ -197,5 +210,19 @@ export class AuthService {
 
   private getRefreshTokenExpiresAt(): Date {
     return new Date(Date.now() + this.getRefreshTokenLifetimeMs());
+  }
+
+  private async cleanupStaleSessions(): Promise<void> {
+    const now = new Date();
+    const revokedRetention = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+
+    await this.prismaService.refreshSession.deleteMany({
+      where: {
+        OR: [
+          { expiresAt: { lte: now } },
+          { revokedAt: { not: null }, updatedAt: { lte: revokedRetention } },
+        ],
+      },
+    });
   }
 }
