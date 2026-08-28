@@ -10,6 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { LoginDTO } from './dto/login.dto';
@@ -25,15 +26,27 @@ export class AuthController {
   constructor(
     private readonly authService: AuthService,
     private readonly configService: ConfigService,
-  ) {}
+  ) {
+    const production = this.configService.get<string>('NODE_ENV') === 'production';
+    const secureCookie =
+      this.configService.get<string>('REFRESH_COOKIE_SECURE') === 'true';
+
+    if (production && !secureCookie) {
+      throw new Error(
+        'REFRESH_COOKIE_SECURE deve ser true quando NODE_ENV=production',
+      );
+    }
+  }
 
   @Post('register')
+  @Throttle({ default: { limit: 5, ttl: 60_000, blockDuration: 60_000 } })
   register(@Body() dto: RegisterDTO) {
     return this.authService.register(dto);
   }
 
   @HttpCode(HttpStatus.OK)
   @Post('login')
+  @Throttle({ default: { limit: 5, ttl: 60_000, blockDuration: 300_000 } })
   async login(
     @Body() dto: LoginDTO,
     @Res({ passthrough: true }) response: Response,
@@ -47,6 +60,7 @@ export class AuthController {
 
   @HttpCode(HttpStatus.OK)
   @Post('refresh')
+  @Throttle({ default: { limit: 20, ttl: 60_000, blockDuration: 60_000 } })
   async refresh(
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response,

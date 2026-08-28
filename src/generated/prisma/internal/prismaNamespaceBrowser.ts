@@ -142,10 +142,12 @@ export type PostItemScalarFieldEnum = (typeof PostItemScalarFieldEnum)[keyof typ
 export const OrderScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  idempotencyKey: 'idempotencyKey',
   status: 'status',
   subtotal: 'subtotal',
   discount: 'discount',
   total: 'total',
+  stockRestoredAt: 'stockRestoredAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

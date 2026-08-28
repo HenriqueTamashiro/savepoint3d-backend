@@ -3,29 +3,34 @@ import { PrismaService } from '../../database/prisma.service';
 import { PostType } from '../../generated/prisma/enums';
 import type { CreatePostItemsDto } from './dto/create-post-items.dto';
 import type { SavePostDto } from './dto/save-post.dto';
+import { pagination, type PaginationQueryDto } from '../common/dto/pagination-query.dto';
 
 @Injectable()
 export class PostService {
   constructor(private prisma: PrismaService) {}
 
-  async showPublicPosts(filters: { type?: PostType; category?: string }) {
+  async showPublicPosts(filters: { type?: PostType; category?: string }, query: PaginationQueryDto) {
     return this.prisma.posts.findMany({
       where: {
         type: filters.type,
         tag: filters.category,
+        show: true,
       },
+      ...pagination(query),
       orderBy: {
         createdAt: 'asc',
       },
     });
   }
 
-  async showPublicPostItems(category?: string) {
+  async showPublicPostItems(category: string | undefined, query: PaginationQueryDto) {
     return this.prisma.postItem.findMany({
       where: {
         category,
         active: true,
+        post: { show: true },
       },
+      ...pagination(query),
       orderBy: {
         createdAt: 'desc',
       },
@@ -116,24 +121,29 @@ export class PostService {
     });
   }
 
-  async showPostItem(user: string) {
+  async showPostItem(user: string, query: PaginationQueryDto) {
     return this.prisma.postItem.findMany({
       where: {
         post: {
+          show: true,
           author: {
             user,
           },
         },
+        active: true,
       },
       orderBy: { createdAt: 'desc' },
+      ...pagination(query),
     });
   }
 
-  async showPost(user: string) {
+  async showPost(user: string, query: PaginationQueryDto) {
     return this.prisma.posts.findMany({
       where: {
         author: { user },
+        show: true,
       },
+      ...pagination(query),
       orderBy: {
         createdAt: 'asc',
       },

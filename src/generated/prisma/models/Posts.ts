@@ -192,7 +192,7 @@ export type PostsGroupByOutputType = {
   tag: string | null
   imageUrl: string | null
   url: string | null
-  show: boolean | null
+  show: boolean
   createdAt: Date
   updatedAt: Date
   _count: PostsCountAggregateOutputType | null
@@ -227,7 +227,7 @@ export type PostsWhereInput = {
   tag?: Prisma.StringNullableFilter<"Posts"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"Posts"> | string | null
   url?: Prisma.StringNullableFilter<"Posts"> | string | null
-  show?: Prisma.BoolNullableFilter<"Posts"> | boolean | null
+  show?: Prisma.BoolFilter<"Posts"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Posts"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Posts"> | Date | string
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -243,7 +243,7 @@ export type PostsOrderByWithRelationInput = {
   tag?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   url?: Prisma.SortOrderInput | Prisma.SortOrder
-  show?: Prisma.SortOrderInput | Prisma.SortOrder
+  show?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   author?: Prisma.UserOrderByWithRelationInput
@@ -262,7 +262,7 @@ export type PostsWhereUniqueInput = Prisma.AtLeast<{
   tag?: Prisma.StringNullableFilter<"Posts"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"Posts"> | string | null
   url?: Prisma.StringNullableFilter<"Posts"> | string | null
-  show?: Prisma.BoolNullableFilter<"Posts"> | boolean | null
+  show?: Prisma.BoolFilter<"Posts"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Posts"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Posts"> | Date | string
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -278,7 +278,7 @@ export type PostsOrderByWithAggregationInput = {
   tag?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   url?: Prisma.SortOrderInput | Prisma.SortOrder
-  show?: Prisma.SortOrderInput | Prisma.SortOrder
+  show?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PostsCountOrderByAggregateInput
@@ -298,7 +298,7 @@ export type PostsScalarWhereWithAggregatesInput = {
   tag?: Prisma.StringNullableWithAggregatesFilter<"Posts"> | string | null
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Posts"> | string | null
   url?: Prisma.StringNullableWithAggregatesFilter<"Posts"> | string | null
-  show?: Prisma.BoolNullableWithAggregatesFilter<"Posts"> | boolean | null
+  show?: Prisma.BoolWithAggregatesFilter<"Posts"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Posts"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Posts"> | Date | string
 }
@@ -311,7 +311,7 @@ export type PostsCreateInput = {
   tag?: string | null
   imageUrl?: string | null
   url?: string | null
-  show?: boolean | null
+  show?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   author: Prisma.UserCreateNestedOneWithoutPostsInput
@@ -327,7 +327,7 @@ export type PostsUncheckedCreateInput = {
   tag?: string | null
   imageUrl?: string | null
   url?: string | null
-  show?: boolean | null
+  show?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PostItemUncheckedCreateNestedManyWithoutPostInput
@@ -341,7 +341,7 @@ export type PostsUpdateInput = {
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  show?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  show?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
@@ -357,7 +357,7 @@ export type PostsUncheckedUpdateInput = {
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  show?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  show?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PostItemUncheckedUpdateManyWithoutPostNestedInput
@@ -372,7 +372,7 @@ export type PostsCreateManyInput = {
   tag?: string | null
   imageUrl?: string | null
   url?: string | null
-  show?: boolean | null
+  show?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -385,7 +385,7 @@ export type PostsUpdateManyMutationInput = {
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  show?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  show?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -399,7 +399,7 @@ export type PostsUncheckedUpdateManyInput = {
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  show?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  show?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -511,10 +511,6 @@ export type EnumPostTypeFieldUpdateOperationsInput = {
   set?: $Enums.PostType
 }
 
-export type NullableBoolFieldUpdateOperationsInput = {
-  set?: boolean | null
-}
-
 export type PostsCreateNestedOneWithoutItemsInput = {
   create?: Prisma.XOR<Prisma.PostsCreateWithoutItemsInput, Prisma.PostsUncheckedCreateWithoutItemsInput>
   connectOrCreate?: Prisma.PostsCreateOrConnectWithoutItemsInput
@@ -537,7 +533,7 @@ export type PostsCreateWithoutAuthorInput = {
   tag?: string | null
   imageUrl?: string | null
   url?: string | null
-  show?: boolean | null
+  show?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PostItemCreateNestedManyWithoutPostInput
@@ -551,7 +547,7 @@ export type PostsUncheckedCreateWithoutAuthorInput = {
   tag?: string | null
   imageUrl?: string | null
   url?: string | null
-  show?: boolean | null
+  show?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PostItemUncheckedCreateNestedManyWithoutPostInput
@@ -595,7 +591,7 @@ export type PostsScalarWhereInput = {
   tag?: Prisma.StringNullableFilter<"Posts"> | string | null
   imageUrl?: Prisma.StringNullableFilter<"Posts"> | string | null
   url?: Prisma.StringNullableFilter<"Posts"> | string | null
-  show?: Prisma.BoolNullableFilter<"Posts"> | boolean | null
+  show?: Prisma.BoolFilter<"Posts"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Posts"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Posts"> | Date | string
 }
@@ -608,7 +604,7 @@ export type PostsCreateWithoutItemsInput = {
   tag?: string | null
   imageUrl?: string | null
   url?: string | null
-  show?: boolean | null
+  show?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   author: Prisma.UserCreateNestedOneWithoutPostsInput
@@ -623,7 +619,7 @@ export type PostsUncheckedCreateWithoutItemsInput = {
   tag?: string | null
   imageUrl?: string | null
   url?: string | null
-  show?: boolean | null
+  show?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -652,7 +648,7 @@ export type PostsUpdateWithoutItemsInput = {
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  show?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  show?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
@@ -667,7 +663,7 @@ export type PostsUncheckedUpdateWithoutItemsInput = {
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  show?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  show?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -680,7 +676,7 @@ export type PostsCreateManyAuthorInput = {
   tag?: string | null
   imageUrl?: string | null
   url?: string | null
-  show?: boolean | null
+  show?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -693,7 +689,7 @@ export type PostsUpdateWithoutAuthorInput = {
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  show?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  show?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PostItemUpdateManyWithoutPostNestedInput
@@ -707,7 +703,7 @@ export type PostsUncheckedUpdateWithoutAuthorInput = {
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  show?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  show?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PostItemUncheckedUpdateManyWithoutPostNestedInput
@@ -721,7 +717,7 @@ export type PostsUncheckedUpdateManyWithoutAuthorInput = {
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  show?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  show?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -846,7 +842,7 @@ export type $PostsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     tag: string | null
     imageUrl: string | null
     url: string | null
-    show: boolean | null
+    show: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["posts"]>

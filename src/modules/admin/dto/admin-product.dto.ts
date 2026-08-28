@@ -1,4 +1,4 @@
-import { IsBoolean, IsEnum, IsInt, IsNumberString, IsOptional, IsString, MaxLength, Min } from 'class-validator';
+import { IsBoolean, IsDecimal, IsEnum, IsInt, IsOptional, IsString, Matches, MaxLength, Min } from 'class-validator';
 import { ItemType } from '../../../generated/prisma/enums';
 
 export class CreateAdminProductDto {
@@ -8,7 +8,7 @@ export class CreateAdminProductDto {
   @IsString() @MaxLength(150) name: string;
   @IsOptional() @IsString() @MaxLength(100) scale?: string;
   @IsOptional() @IsString() @MaxLength(100) material?: string;
-  @IsNumberString() price: string;
+  @IsDecimal({ decimal_digits: '0,2' }) @MaxLength(13) @Matches(/^(?:0\.(?:0[1-9]|[1-9]\d?)|[1-9]\d{0,9}(?:\.\d{1,2})?)$/) price: string;
   @IsOptional() @IsString() @MaxLength(100) tag?: string;
   @IsOptional() @IsInt() @Min(0) stock?: number | null;
   @IsOptional() @IsString() imageUrl?: string;
@@ -22,7 +22,7 @@ export class UpdateAdminProductDto {
   @IsOptional() @IsString() @MaxLength(150) name?: string;
   @IsOptional() @IsString() @MaxLength(100) scale?: string;
   @IsOptional() @IsString() @MaxLength(100) material?: string;
-  @IsOptional() @IsNumberString() price?: string;
+  @IsOptional() @IsDecimal({ decimal_digits: '0,2' }) @MaxLength(13) @Matches(/^(?:0\.(?:0[1-9]|[1-9]\d?)|[1-9]\d{0,9}(?:\.\d{1,2})?)$/) price?: string;
   @IsOptional() @IsString() @MaxLength(100) tag?: string;
   @IsOptional() @IsInt() @Min(0) stock?: number | null;
   @IsOptional() @IsString() imageUrl?: string;

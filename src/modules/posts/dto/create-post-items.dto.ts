@@ -1,6 +1,7 @@
 import { Type } from 'class-transformer';
 import {
   ArrayMinSize,
+  ArrayMaxSize,
   IsArray,
   IsDecimal,
   IsEnum,
@@ -8,6 +9,7 @@ import {
   IsOptional,
   IsString,
   MaxLength,
+  Matches,
   Min,
   ValidateNested,
 } from 'class-validator';
@@ -39,6 +41,8 @@ export class CreatePostItemDto {
   material?: string;
 
   @IsDecimal({ decimal_digits: '0,2' })
+  @MaxLength(13)
+  @Matches(/^(?:0\.(?:0[1-9]|[1-9]\d?)|[1-9]\d{0,9}(?:\.\d{1,2})?)$/)
   price!: string;
 
   @IsOptional()
@@ -68,6 +72,7 @@ export class CreatePostItemDto {
 export class CreatePostItemsDto {
   @IsArray()
   @ArrayMinSize(1)
+  @ArrayMaxSize(50)
   @ValidateNested({ each: true })
   @Type(() => CreatePostItemDto)
   items!: CreatePostItemDto[];

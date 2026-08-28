@@ -9,35 +9,34 @@ import { CreatePostItemsDto } from './dto/create-post-items.dto';
 import { PostService } from './posts.service';
 import { parseType } from './typeValidator';
 import { SavePostDto } from './dto/save-post.dto';
+import { PaginationQueryDto } from '../common/dto/pagination-query.dto';
+import { CatalogQueryDto } from './dto/catalog-query.dto';
 
 @Controller()
 export class PostController {
   constructor(private readonly postService: PostService) {}
 
   @Get('posts')
-  getPublicPosts(
-    @Query('type') type?: string,
-    @Query('category') category?: string,
-  ) {
+  getPublicPosts(@Query() query: CatalogQueryDto) {
     return this.postService.showPublicPosts({
-      type: type ? parseType(type) : undefined,
-      category,
-    });
+      type: query.type ? parseType(query.type) : undefined,
+      category: query.category,
+    }, query);
   }
 
   @Get('items')
-  getPublicItems(@Query('category') category?: string) {
-    return this.postService.showPublicPostItems(category);
+  getPublicItems(@Query() query: CatalogQueryDto) {
+    return this.postService.showPublicPostItems(query.category, query);
   }
 
   @Get(':user/post')
-  getPost(@Param('user') user: string) {
-    return this.postService.showPost(user);
+  getPost(@Param('user') user: string, @Query() pagination: PaginationQueryDto) {
+    return this.postService.showPost(user, pagination);
   }
 
   @Get(':user/post/items')
-  getitems(@Param('user') user: string) {
-    return this.postService.showPostItem(user);
+  getitems(@Param('user') user: string, @Query() pagination: PaginationQueryDto) {
+    return this.postService.showPostItem(user, pagination);
   }
 
   @Post('posts')
