@@ -1,3 +1,4 @@
+import { galleryCreateData, galleryInclude } from './gallery';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { PostType } from '../../generated/prisma/enums';
@@ -25,6 +26,7 @@ export class PostService {
 
   async showPublicPostItems(category: string | undefined, query: PaginationQueryDto) {
     return this.prisma.postItem.findMany({
+      include: { galleryImages: galleryInclude },
       where: {
         category,
         active: true,
@@ -112,17 +114,19 @@ export class PostService {
             imageUrl: item.imageUrl,
             alt: item.alt,
             location: item.location,
+            galleryImages: item.galleryImages === undefined ? undefined : { create: galleryCreateData(item.galleryImages) },
           })),
         },
       },
       include: {
-        items: true,
+        items: { include: { galleryImages: galleryInclude } },
       },
     });
   }
 
   async showPostItem(user: string, query: PaginationQueryDto) {
     return this.prisma.postItem.findMany({
+      include: { galleryImages: galleryInclude },
       where: {
         post: {
           show: true,

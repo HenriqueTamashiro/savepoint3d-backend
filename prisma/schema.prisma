@@ -106,8 +106,23 @@ model PostItem {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @default(now()) @updatedAt
 
-  post       Posts       @relation(fields: [postId], references: [id], onDelete: Cascade)
-  orderItems OrderItem[]
+  post          Posts           @relation(fields: [postId], references: [id], onDelete: Cascade)
+  orderItems    OrderItem[]
+  galleryImages PostItemImage[]
+}
+
+model PostItemImage {
+  id         String   @id @default(uuid())
+  postItemId String
+  imageUrl   String
+  alt        String?
+  position   Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  postItem PostItem @relation(fields: [postItemId], references: [id], onDelete: Cascade)
+
+  @@index([postItemId, position])
 }
 
 model Order {

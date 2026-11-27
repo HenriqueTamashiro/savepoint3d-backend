@@ -38,6 +38,11 @@ export type Posts = Prisma.PostsModel
  */
 export type PostItem = Prisma.PostItemModel
 /**
+ * Model PostItemImage
+ * 
+ */
+export type PostItemImage = Prisma.PostItemImageModel
+/**
  * Model Order
  * 
  */

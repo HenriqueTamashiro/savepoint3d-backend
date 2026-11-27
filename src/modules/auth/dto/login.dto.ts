@@ -1,9 +1,11 @@
-import { IsString } from 'class-validator';
+import { IsString, IsNotEmpty } from 'class-validator';
 
 export class LoginDTO {
   @IsString()
-  user: string;
+  @IsNotEmpty()
+  user!: string;
 
   @IsString()
-  password: string;
+  @IsNotEmpty()
+  password!: string;
 }
