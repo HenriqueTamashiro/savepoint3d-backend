@@ -3,16 +3,16 @@ import { PostType } from '../../../generated/prisma/enums';
 
 export class SavePostDto {
   @IsString()
-  title: string;
+  title!: string;
 
   @IsString()
-  content: string;
+  content!: string;
 
   @IsEnum(PostType)
-  type: PostType;
+  type!: PostType;
 
   @IsString()
-  tag: string;
+  tag!: string;
 
   @IsOptional()
   @IsString()

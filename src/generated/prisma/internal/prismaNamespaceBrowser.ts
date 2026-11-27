@@ -55,6 +55,7 @@ export const ModelName = {
   RefreshSession: 'RefreshSession',
   Posts: 'Posts',
   PostItem: 'PostItem',
+  PostItemImage: 'PostItemImage',
   Order: 'Order',
   OrderItem: 'OrderItem'
 } as const
@@ -137,6 +138,19 @@ export const PostItemScalarFieldEnum = {
 } as const
 
 export type PostItemScalarFieldEnum = (typeof PostItemScalarFieldEnum)[keyof typeof PostItemScalarFieldEnum]
+
+
+export const PostItemImageScalarFieldEnum = {
+  id: 'id',
+  postItemId: 'postItemId',
+  imageUrl: 'imageUrl',
+  alt: 'alt',
+  position: 'position',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PostItemImageScalarFieldEnum = (typeof PostItemImageScalarFieldEnum)[keyof typeof PostItemImageScalarFieldEnum]
 
 
 export const OrderScalarFieldEnum = {

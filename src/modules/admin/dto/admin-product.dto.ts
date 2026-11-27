@@ -1,14 +1,28 @@
-import { IsBoolean, IsDecimal, IsEnum, IsInt, IsOptional, IsString, Matches, MaxLength, Min } from 'class-validator';
+import { ProductGalleryDto } from '../../posts/dto/gallery-image.dto';
+import {
+  IsBoolean,
+  IsDecimal,
+  IsEnum,
+  IsInt,
+  IsOptional,
+  IsString,
+  Matches,
+  MaxLength,
+  Min,
+} from 'class-validator';
 import { ItemType } from '../../../generated/prisma/enums';
 
-export class CreateAdminProductDto {
+export class CreateAdminProductDto extends ProductGalleryDto {
   @IsOptional() @IsString() postId?: string;
   @IsString() @MaxLength(100) category: string;
   @IsString() @MaxLength(100) categoryLabel: string;
   @IsString() @MaxLength(150) name: string;
   @IsOptional() @IsString() @MaxLength(100) scale?: string;
   @IsOptional() @IsString() @MaxLength(100) material?: string;
-  @IsDecimal({ decimal_digits: '0,2' }) @MaxLength(13) @Matches(/^(?:0\.(?:0[1-9]|[1-9]\d?)|[1-9]\d{0,9}(?:\.\d{1,2})?)$/) price: string;
+  @IsDecimal({ decimal_digits: '0,2' })
+  @MaxLength(13)
+  @Matches(/^(?:0\.(?:0[1-9]|[1-9]\d?)|[1-9]\d{0,9}(?:\.\d{1,2})?)$/)
+  price: string;
   @IsOptional() @IsString() @MaxLength(100) tag?: string;
   @IsOptional() @IsInt() @Min(0) stock?: number | null;
   @IsOptional() @IsString() imageUrl?: string;
@@ -16,13 +30,17 @@ export class CreateAdminProductDto {
   @IsOptional() @IsEnum(ItemType) location?: ItemType;
 }
 
-export class UpdateAdminProductDto {
+export class UpdateAdminProductDto extends ProductGalleryDto {
   @IsOptional() @IsString() @MaxLength(100) category?: string;
   @IsOptional() @IsString() @MaxLength(100) categoryLabel?: string;
   @IsOptional() @IsString() @MaxLength(150) name?: string;
   @IsOptional() @IsString() @MaxLength(100) scale?: string;
   @IsOptional() @IsString() @MaxLength(100) material?: string;
-  @IsOptional() @IsDecimal({ decimal_digits: '0,2' }) @MaxLength(13) @Matches(/^(?:0\.(?:0[1-9]|[1-9]\d?)|[1-9]\d{0,9}(?:\.\d{1,2})?)$/) price?: string;
+  @IsOptional()
+  @IsDecimal({ decimal_digits: '0,2' })
+  @MaxLength(13)
+  @Matches(/^(?:0\.(?:0[1-9]|[1-9]\d?)|[1-9]\d{0,9}(?:\.\d{1,2})?)$/)
+  price?: string;
   @IsOptional() @IsString() @MaxLength(100) tag?: string;
   @IsOptional() @IsInt() @Min(0) stock?: number | null;
   @IsOptional() @IsString() imageUrl?: string;

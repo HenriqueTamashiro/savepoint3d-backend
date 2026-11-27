@@ -1,3 +1,4 @@
+import { galleryCreateData, galleryInclude } from '../posts/gallery';
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import * as argon2 from 'argon2';
 import { randomUUID } from 'crypto';
@@ -15,7 +16,7 @@ export class AdminService {
 
   listProducts(query: PaginationQueryDto) {
     return this.prisma.postItem.findMany({
-      include: { post: { select: { id: true, title: true } } },
+      include: { galleryImages: galleryInclude, post: { select: { id: true, title: true } } },
       orderBy: { updatedAt: 'desc' },
       ...pagination(query),
     });
@@ -37,13 +38,33 @@ export class AdminService {
       });
       postId = catalog.id;
     }
-    return this.prisma.postItem.create({ data: { ...dto, postId }, include: { post: { select: { id: true, title: true } } } });
+    const { galleryImages, ...fields } = dto;
+    return this.prisma.postItem.create({
+      data: {
+        ...fields,
+        postId,
+        galleryImages: galleryImages === undefined
+          ? undefined
+          : { create: galleryCreateData(galleryImages) },
+      },
+      include: { galleryImages: galleryInclude, post: { select: { id: true, title: true } } },
+    });
   }
 
   async updateProduct(productId: string, dto: UpdateAdminProductDto) {
     const product = await this.prisma.postItem.findUnique({ where: { id: productId } });
     if (!product) throw new NotFoundException('Produto não encontrado');
-    return this.prisma.postItem.update({ where: { id: productId }, data: dto, include: { post: { select: { id: true, title: true } } } });
+    const { galleryImages, ...fields } = dto;
+    return this.prisma.postItem.update({
+      where: { id: productId },
+      data: {
+        ...fields,
+        galleryImages: galleryImages === undefined
+          ? undefined
+          : { deleteMany: {}, create: galleryCreateData(galleryImages) },
+      },
+      include: { galleryImages: galleryInclude, post: { select: { id: true, title: true } } },
+    });
   }
 
   async removeProduct(productId: string) {

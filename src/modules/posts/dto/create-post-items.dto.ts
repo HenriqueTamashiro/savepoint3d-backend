@@ -1,3 +1,4 @@
+import { ProductGalleryDto } from './gallery-image.dto';
 import { Type } from 'class-transformer';
 import {
   ArrayMinSize,
@@ -15,7 +16,7 @@ import {
 } from 'class-validator';
 import { ItemType } from '../../../generated/prisma/enums';
 
-export class CreatePostItemDto {
+export class CreatePostItemDto extends ProductGalleryDto {
   @IsString()
   @MaxLength(100)
   category!: string;

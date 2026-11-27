@@ -310,6 +310,7 @@ export type PostItemWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"PostItem"> | Date | string
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
   orderItems?: Prisma.OrderItemListRelationFilter
+  galleryImages?: Prisma.PostItemImageListRelationFilter
 }
 
 export type PostItemOrderByWithRelationInput = {
@@ -331,6 +332,7 @@ export type PostItemOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   post?: Prisma.PostsOrderByWithRelationInput
   orderItems?: Prisma.OrderItemOrderByRelationAggregateInput
+  galleryImages?: Prisma.PostItemImageOrderByRelationAggregateInput
 }
 
 export type PostItemWhereUniqueInput = Prisma.AtLeast<{
@@ -355,6 +357,7 @@ export type PostItemWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"PostItem"> | Date | string
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
   orderItems?: Prisma.OrderItemListRelationFilter
+  galleryImages?: Prisma.PostItemImageListRelationFilter
 }, "id">
 
 export type PostItemOrderByWithAggregationInput = {
@@ -421,6 +424,7 @@ export type PostItemCreateInput = {
   updatedAt?: Date | string
   post: Prisma.PostsCreateNestedOneWithoutItemsInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  galleryImages?: Prisma.PostItemImageCreateNestedManyWithoutPostItemInput
 }
 
 export type PostItemUncheckedCreateInput = {
@@ -441,6 +445,7 @@ export type PostItemUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  galleryImages?: Prisma.PostItemImageUncheckedCreateNestedManyWithoutPostItemInput
 }
 
 export type PostItemUpdateInput = {
@@ -461,6 +466,7 @@ export type PostItemUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   post?: Prisma.PostsUpdateOneRequiredWithoutItemsNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  galleryImages?: Prisma.PostItemImageUpdateManyWithoutPostItemNestedInput
 }
 
 export type PostItemUncheckedUpdateInput = {
@@ -481,6 +487,7 @@ export type PostItemUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  galleryImages?: Prisma.PostItemImageUncheckedUpdateManyWithoutPostItemNestedInput
 }
 
 export type PostItemCreateManyInput = {
@@ -683,6 +690,20 @@ export type NullableEnumItemTypeFieldUpdateOperationsInput = {
   set?: $Enums.ItemType | null
 }
 
+export type PostItemCreateNestedOneWithoutGalleryImagesInput = {
+  create?: Prisma.XOR<Prisma.PostItemCreateWithoutGalleryImagesInput, Prisma.PostItemUncheckedCreateWithoutGalleryImagesInput>
+  connectOrCreate?: Prisma.PostItemCreateOrConnectWithoutGalleryImagesInput
+  connect?: Prisma.PostItemWhereUniqueInput
+}
+
+export type PostItemUpdateOneRequiredWithoutGalleryImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.PostItemCreateWithoutGalleryImagesInput, Prisma.PostItemUncheckedCreateWithoutGalleryImagesInput>
+  connectOrCreate?: Prisma.PostItemCreateOrConnectWithoutGalleryImagesInput
+  upsert?: Prisma.PostItemUpsertWithoutGalleryImagesInput
+  connect?: Prisma.PostItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PostItemUpdateToOneWithWhereWithoutGalleryImagesInput, Prisma.PostItemUpdateWithoutGalleryImagesInput>, Prisma.PostItemUncheckedUpdateWithoutGalleryImagesInput>
+}
+
 export type PostItemCreateNestedOneWithoutOrderItemsInput = {
   create?: Prisma.XOR<Prisma.PostItemCreateWithoutOrderItemsInput, Prisma.PostItemUncheckedCreateWithoutOrderItemsInput>
   connectOrCreate?: Prisma.PostItemCreateOrConnectWithoutOrderItemsInput
@@ -714,6 +735,7 @@ export type PostItemCreateWithoutPostInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  galleryImages?: Prisma.PostItemImageCreateNestedManyWithoutPostItemInput
 }
 
 export type PostItemUncheckedCreateWithoutPostInput = {
@@ -733,6 +755,7 @@ export type PostItemUncheckedCreateWithoutPostInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  galleryImages?: Prisma.PostItemImageUncheckedCreateNestedManyWithoutPostItemInput
 }
 
 export type PostItemCreateOrConnectWithoutPostInput = {
@@ -783,6 +806,102 @@ export type PostItemScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"PostItem"> | Date | string
 }
 
+export type PostItemCreateWithoutGalleryImagesInput = {
+  id?: string
+  category: string
+  categoryLabel?: string | null
+  name?: string | null
+  scale?: string | null
+  material?: string | null
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tag?: string | null
+  stock?: number | null
+  imageUrl?: string | null
+  alt?: string | null
+  location?: $Enums.ItemType | null
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  post: Prisma.PostsCreateNestedOneWithoutItemsInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+}
+
+export type PostItemUncheckedCreateWithoutGalleryImagesInput = {
+  id?: string
+  postId: string
+  category: string
+  categoryLabel?: string | null
+  name?: string | null
+  scale?: string | null
+  material?: string | null
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tag?: string | null
+  stock?: number | null
+  imageUrl?: string | null
+  alt?: string | null
+  location?: $Enums.ItemType | null
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type PostItemCreateOrConnectWithoutGalleryImagesInput = {
+  where: Prisma.PostItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.PostItemCreateWithoutGalleryImagesInput, Prisma.PostItemUncheckedCreateWithoutGalleryImagesInput>
+}
+
+export type PostItemUpsertWithoutGalleryImagesInput = {
+  update: Prisma.XOR<Prisma.PostItemUpdateWithoutGalleryImagesInput, Prisma.PostItemUncheckedUpdateWithoutGalleryImagesInput>
+  create: Prisma.XOR<Prisma.PostItemCreateWithoutGalleryImagesInput, Prisma.PostItemUncheckedCreateWithoutGalleryImagesInput>
+  where?: Prisma.PostItemWhereInput
+}
+
+export type PostItemUpdateToOneWithWhereWithoutGalleryImagesInput = {
+  where?: Prisma.PostItemWhereInput
+  data: Prisma.XOR<Prisma.PostItemUpdateWithoutGalleryImagesInput, Prisma.PostItemUncheckedUpdateWithoutGalleryImagesInput>
+}
+
+export type PostItemUpdateWithoutGalleryImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableEnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  post?: Prisma.PostsUpdateOneRequiredWithoutItemsNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+}
+
+export type PostItemUncheckedUpdateWithoutGalleryImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  postId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableEnumItemTypeFieldUpdateOperationsInput | $Enums.ItemType | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+}
+
 export type PostItemCreateWithoutOrderItemsInput = {
   id?: string
   category: string
@@ -800,6 +919,7 @@ export type PostItemCreateWithoutOrderItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   post: Prisma.PostsCreateNestedOneWithoutItemsInput
+  galleryImages?: Prisma.PostItemImageCreateNestedManyWithoutPostItemInput
 }
 
 export type PostItemUncheckedCreateWithoutOrderItemsInput = {
@@ -819,6 +939,7 @@ export type PostItemUncheckedCreateWithoutOrderItemsInput = {
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  galleryImages?: Prisma.PostItemImageUncheckedCreateNestedManyWithoutPostItemInput
 }
 
 export type PostItemCreateOrConnectWithoutOrderItemsInput = {
@@ -854,6 +975,7 @@ export type PostItemUpdateWithoutOrderItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   post?: Prisma.PostsUpdateOneRequiredWithoutItemsNestedInput
+  galleryImages?: Prisma.PostItemImageUpdateManyWithoutPostItemNestedInput
 }
 
 export type PostItemUncheckedUpdateWithoutOrderItemsInput = {
@@ -873,6 +995,7 @@ export type PostItemUncheckedUpdateWithoutOrderItemsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  galleryImages?: Prisma.PostItemImageUncheckedUpdateManyWithoutPostItemNestedInput
 }
 
 export type PostItemCreateManyPostInput = {
@@ -910,6 +1033,7 @@ export type PostItemUpdateWithoutPostInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  galleryImages?: Prisma.PostItemImageUpdateManyWithoutPostItemNestedInput
 }
 
 export type PostItemUncheckedUpdateWithoutPostInput = {
@@ -929,6 +1053,7 @@ export type PostItemUncheckedUpdateWithoutPostInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  galleryImages?: Prisma.PostItemImageUncheckedUpdateManyWithoutPostItemNestedInput
 }
 
 export type PostItemUncheckedUpdateManyWithoutPostInput = {
@@ -956,10 +1081,12 @@ export type PostItemUncheckedUpdateManyWithoutPostInput = {
 
 export type PostItemCountOutputType = {
   orderItems: number
+  galleryImages: number
 }
 
 export type PostItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orderItems?: boolean | PostItemCountOutputTypeCountOrderItemsArgs
+  galleryImages?: boolean | PostItemCountOutputTypeCountGalleryImagesArgs
 }
 
 /**
@@ -977,6 +1104,13 @@ export type PostItemCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
  */
 export type PostItemCountOutputTypeCountOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OrderItemWhereInput
+}
+
+/**
+ * PostItemCountOutputType without action
+ */
+export type PostItemCountOutputTypeCountGalleryImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PostItemImageWhereInput
 }
 
 
@@ -999,6 +1133,7 @@ export type PostItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   updatedAt?: boolean
   post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
   orderItems?: boolean | Prisma.PostItem$orderItemsArgs<ExtArgs>
+  galleryImages?: boolean | Prisma.PostItem$galleryImagesArgs<ExtArgs>
   _count?: boolean | Prisma.PostItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["postItem"]>
 
@@ -1065,6 +1200,7 @@ export type PostItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type PostItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
   orderItems?: boolean | Prisma.PostItem$orderItemsArgs<ExtArgs>
+  galleryImages?: boolean | Prisma.PostItem$galleryImagesArgs<ExtArgs>
   _count?: boolean | Prisma.PostItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PostItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1079,6 +1215,7 @@ export type $PostItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     post: Prisma.$PostsPayload<ExtArgs>
     orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
+    galleryImages: Prisma.$PostItemImagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1493,6 +1630,7 @@ export interface Prisma__PostItemClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   post<T extends Prisma.PostsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PostsDefaultArgs<ExtArgs>>): Prisma.Prisma__PostsClient<runtime.Types.Result.GetResult<Prisma.$PostsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   orderItems<T extends Prisma.PostItem$orderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PostItem$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  galleryImages<T extends Prisma.PostItem$galleryImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PostItem$galleryImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostItemImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1960,6 +2098,30 @@ export type PostItem$orderItemsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.OrderItemScalarFieldEnum | Prisma.OrderItemScalarFieldEnum[]
+}
+
+/**
+ * PostItem.galleryImages
+ */
+export type PostItem$galleryImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PostItemImage
+   */
+  select?: Prisma.PostItemImageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PostItemImage
+   */
+  omit?: Prisma.PostItemImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PostItemImageInclude<ExtArgs> | null
+  where?: Prisma.PostItemImageWhereInput
+  orderBy?: Prisma.PostItemImageOrderByWithRelationInput | Prisma.PostItemImageOrderByWithRelationInput[]
+  cursor?: Prisma.PostItemImageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PostItemImageScalarFieldEnum | Prisma.PostItemImageScalarFieldEnum[]
 }
 
 /**
