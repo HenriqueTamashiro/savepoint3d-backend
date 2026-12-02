@@ -8,7 +8,9 @@ import { DataBaseModule } from './database/database.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { OrdersModule } from './modules/orders/orders.module';
+import { PaymentsModule } from './modules/payments/payments.module';
 import { PostsModule } from './modules/posts/posts.module';
+import { ProfileModule } from './modules/profile/profile.module';
 import { UploadsModule } from './modules/uploads/uploads.module';
 
 @Module({
@@ -27,6 +29,8 @@ import { UploadsModule } from './modules/uploads/uploads.module';
     AuthModule,
     PostsModule,
     OrdersModule,
+    PaymentsModule,
+    ProfileModule,
     UploadsModule,
     AdminModule,
   ],

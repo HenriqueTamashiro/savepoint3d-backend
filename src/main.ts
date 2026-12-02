@@ -6,7 +6,11 @@ import helmet from 'helmet';
 import { join } from 'path';
 
 async function application() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  // rawBody: guarda o corpo original da requisição, necessário para conferir
+  // a assinatura do webhook do gateway de pagamento.
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    rawBody: true,
+  });
   const configuredPort = process.env.PORT ?? '3001';
   const parsedPort = Number(configuredPort);
 

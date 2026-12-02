@@ -28,11 +28,13 @@ export type AggregatePostItem = {
 
 export type PostItemAvgAggregateOutputType = {
   price: runtime.Decimal | null
+  compareAtPrice: runtime.Decimal | null
   stock: number | null
 }
 
 export type PostItemSumAggregateOutputType = {
   price: runtime.Decimal | null
+  compareAtPrice: runtime.Decimal | null
   stock: number | null
 }
 
@@ -45,6 +47,7 @@ export type PostItemMinAggregateOutputType = {
   scale: string | null
   material: string | null
   price: runtime.Decimal | null
+  compareAtPrice: runtime.Decimal | null
   tag: string | null
   stock: number | null
   imageUrl: string | null
@@ -64,6 +67,7 @@ export type PostItemMaxAggregateOutputType = {
   scale: string | null
   material: string | null
   price: runtime.Decimal | null
+  compareAtPrice: runtime.Decimal | null
   tag: string | null
   stock: number | null
   imageUrl: string | null
@@ -83,6 +87,7 @@ export type PostItemCountAggregateOutputType = {
   scale: number
   material: number
   price: number
+  compareAtPrice: number
   tag: number
   stock: number
   imageUrl: number
@@ -97,11 +102,13 @@ export type PostItemCountAggregateOutputType = {
 
 export type PostItemAvgAggregateInputType = {
   price?: true
+  compareAtPrice?: true
   stock?: true
 }
 
 export type PostItemSumAggregateInputType = {
   price?: true
+  compareAtPrice?: true
   stock?: true
 }
 
@@ -114,6 +121,7 @@ export type PostItemMinAggregateInputType = {
   scale?: true
   material?: true
   price?: true
+  compareAtPrice?: true
   tag?: true
   stock?: true
   imageUrl?: true
@@ -133,6 +141,7 @@ export type PostItemMaxAggregateInputType = {
   scale?: true
   material?: true
   price?: true
+  compareAtPrice?: true
   tag?: true
   stock?: true
   imageUrl?: true
@@ -152,6 +161,7 @@ export type PostItemCountAggregateInputType = {
   scale?: true
   material?: true
   price?: true
+  compareAtPrice?: true
   tag?: true
   stock?: true
   imageUrl?: true
@@ -258,6 +268,7 @@ export type PostItemGroupByOutputType = {
   scale: string | null
   material: string | null
   price: runtime.Decimal
+  compareAtPrice: runtime.Decimal | null
   tag: string | null
   stock: number | null
   imageUrl: string | null
@@ -300,6 +311,7 @@ export type PostItemWhereInput = {
   scale?: Prisma.StringNullableFilter<"PostItem"> | string | null
   material?: Prisma.StringNullableFilter<"PostItem"> | string | null
   price?: Prisma.DecimalFilter<"PostItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.DecimalNullableFilter<"PostItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.StringNullableFilter<"PostItem"> | string | null
   stock?: Prisma.IntNullableFilter<"PostItem"> | number | null
   imageUrl?: Prisma.StringNullableFilter<"PostItem"> | string | null
@@ -322,6 +334,7 @@ export type PostItemOrderByWithRelationInput = {
   scale?: Prisma.SortOrderInput | Prisma.SortOrder
   material?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
+  compareAtPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   tag?: Prisma.SortOrderInput | Prisma.SortOrder
   stock?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -347,6 +360,7 @@ export type PostItemWhereUniqueInput = Prisma.AtLeast<{
   scale?: Prisma.StringNullableFilter<"PostItem"> | string | null
   material?: Prisma.StringNullableFilter<"PostItem"> | string | null
   price?: Prisma.DecimalFilter<"PostItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.DecimalNullableFilter<"PostItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.StringNullableFilter<"PostItem"> | string | null
   stock?: Prisma.IntNullableFilter<"PostItem"> | number | null
   imageUrl?: Prisma.StringNullableFilter<"PostItem"> | string | null
@@ -369,6 +383,7 @@ export type PostItemOrderByWithAggregationInput = {
   scale?: Prisma.SortOrderInput | Prisma.SortOrder
   material?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
+  compareAtPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   tag?: Prisma.SortOrderInput | Prisma.SortOrder
   stock?: Prisma.SortOrderInput | Prisma.SortOrder
   imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -396,6 +411,7 @@ export type PostItemScalarWhereWithAggregatesInput = {
   scale?: Prisma.StringNullableWithAggregatesFilter<"PostItem"> | string | null
   material?: Prisma.StringNullableWithAggregatesFilter<"PostItem"> | string | null
   price?: Prisma.DecimalWithAggregatesFilter<"PostItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.DecimalNullableWithAggregatesFilter<"PostItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.StringNullableWithAggregatesFilter<"PostItem"> | string | null
   stock?: Prisma.IntNullableWithAggregatesFilter<"PostItem"> | number | null
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"PostItem"> | string | null
@@ -414,6 +430,7 @@ export type PostItemCreateInput = {
   scale?: string | null
   material?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: string | null
   stock?: number | null
   imageUrl?: string | null
@@ -436,6 +453,7 @@ export type PostItemUncheckedCreateInput = {
   scale?: string | null
   material?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: string | null
   stock?: number | null
   imageUrl?: string | null
@@ -456,6 +474,7 @@ export type PostItemUpdateInput = {
   scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -478,6 +497,7 @@ export type PostItemUncheckedUpdateInput = {
   scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -499,6 +519,7 @@ export type PostItemCreateManyInput = {
   scale?: string | null
   material?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: string | null
   stock?: number | null
   imageUrl?: string | null
@@ -517,6 +538,7 @@ export type PostItemUpdateManyMutationInput = {
   scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -536,6 +558,7 @@ export type PostItemUncheckedUpdateManyInput = {
   scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -565,6 +588,7 @@ export type PostItemCountOrderByAggregateInput = {
   scale?: Prisma.SortOrder
   material?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  compareAtPrice?: Prisma.SortOrder
   tag?: Prisma.SortOrder
   stock?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
@@ -577,6 +601,7 @@ export type PostItemCountOrderByAggregateInput = {
 
 export type PostItemAvgOrderByAggregateInput = {
   price?: Prisma.SortOrder
+  compareAtPrice?: Prisma.SortOrder
   stock?: Prisma.SortOrder
 }
 
@@ -589,6 +614,7 @@ export type PostItemMaxOrderByAggregateInput = {
   scale?: Prisma.SortOrder
   material?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  compareAtPrice?: Prisma.SortOrder
   tag?: Prisma.SortOrder
   stock?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
@@ -608,6 +634,7 @@ export type PostItemMinOrderByAggregateInput = {
   scale?: Prisma.SortOrder
   material?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  compareAtPrice?: Prisma.SortOrder
   tag?: Prisma.SortOrder
   stock?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
@@ -620,6 +647,7 @@ export type PostItemMinOrderByAggregateInput = {
 
 export type PostItemSumOrderByAggregateInput = {
   price?: Prisma.SortOrder
+  compareAtPrice?: Prisma.SortOrder
   stock?: Prisma.SortOrder
 }
 
@@ -678,6 +706,14 @@ export type DecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -726,6 +762,7 @@ export type PostItemCreateWithoutPostInput = {
   scale?: string | null
   material?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: string | null
   stock?: number | null
   imageUrl?: string | null
@@ -746,6 +783,7 @@ export type PostItemUncheckedCreateWithoutPostInput = {
   scale?: string | null
   material?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: string | null
   stock?: number | null
   imageUrl?: string | null
@@ -796,6 +834,7 @@ export type PostItemScalarWhereInput = {
   scale?: Prisma.StringNullableFilter<"PostItem"> | string | null
   material?: Prisma.StringNullableFilter<"PostItem"> | string | null
   price?: Prisma.DecimalFilter<"PostItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.DecimalNullableFilter<"PostItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.StringNullableFilter<"PostItem"> | string | null
   stock?: Prisma.IntNullableFilter<"PostItem"> | number | null
   imageUrl?: Prisma.StringNullableFilter<"PostItem"> | string | null
@@ -814,6 +853,7 @@ export type PostItemCreateWithoutGalleryImagesInput = {
   scale?: string | null
   material?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: string | null
   stock?: number | null
   imageUrl?: string | null
@@ -835,6 +875,7 @@ export type PostItemUncheckedCreateWithoutGalleryImagesInput = {
   scale?: string | null
   material?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: string | null
   stock?: number | null
   imageUrl?: string | null
@@ -870,6 +911,7 @@ export type PostItemUpdateWithoutGalleryImagesInput = {
   scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -891,6 +933,7 @@ export type PostItemUncheckedUpdateWithoutGalleryImagesInput = {
   scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -910,6 +953,7 @@ export type PostItemCreateWithoutOrderItemsInput = {
   scale?: string | null
   material?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: string | null
   stock?: number | null
   imageUrl?: string | null
@@ -931,6 +975,7 @@ export type PostItemUncheckedCreateWithoutOrderItemsInput = {
   scale?: string | null
   material?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: string | null
   stock?: number | null
   imageUrl?: string | null
@@ -966,6 +1011,7 @@ export type PostItemUpdateWithoutOrderItemsInput = {
   scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -987,6 +1033,7 @@ export type PostItemUncheckedUpdateWithoutOrderItemsInput = {
   scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1006,6 +1053,7 @@ export type PostItemCreateManyPostInput = {
   scale?: string | null
   material?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: string | null
   stock?: number | null
   imageUrl?: string | null
@@ -1024,6 +1072,7 @@ export type PostItemUpdateWithoutPostInput = {
   scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1044,6 +1093,7 @@ export type PostItemUncheckedUpdateWithoutPostInput = {
   scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1064,6 +1114,7 @@ export type PostItemUncheckedUpdateManyWithoutPostInput = {
   scale?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  compareAtPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   tag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stock?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1123,6 +1174,7 @@ export type PostItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   scale?: boolean
   material?: boolean
   price?: boolean
+  compareAtPrice?: boolean
   tag?: boolean
   stock?: boolean
   imageUrl?: boolean
@@ -1146,6 +1198,7 @@ export type PostItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   scale?: boolean
   material?: boolean
   price?: boolean
+  compareAtPrice?: boolean
   tag?: boolean
   stock?: boolean
   imageUrl?: boolean
@@ -1166,6 +1219,7 @@ export type PostItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   scale?: boolean
   material?: boolean
   price?: boolean
+  compareAtPrice?: boolean
   tag?: boolean
   stock?: boolean
   imageUrl?: boolean
@@ -1186,6 +1240,7 @@ export type PostItemSelectScalar = {
   scale?: boolean
   material?: boolean
   price?: boolean
+  compareAtPrice?: boolean
   tag?: boolean
   stock?: boolean
   imageUrl?: boolean
@@ -1196,7 +1251,7 @@ export type PostItemSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PostItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "postId" | "category" | "categoryLabel" | "name" | "scale" | "material" | "price" | "tag" | "stock" | "imageUrl" | "alt" | "location" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["postItem"]>
+export type PostItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "postId" | "category" | "categoryLabel" | "name" | "scale" | "material" | "price" | "compareAtPrice" | "tag" | "stock" | "imageUrl" | "alt" | "location" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["postItem"]>
 export type PostItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
   orderItems?: boolean | Prisma.PostItem$orderItemsArgs<ExtArgs>
@@ -1226,6 +1281,7 @@ export type $PostItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     scale: string | null
     material: string | null
     price: runtime.Decimal
+    compareAtPrice: runtime.Decimal | null
     tag: string | null
     stock: number | null
     imageUrl: string | null
@@ -1668,6 +1724,7 @@ export interface PostItemFieldRefs {
   readonly scale: Prisma.FieldRef<"PostItem", 'String'>
   readonly material: Prisma.FieldRef<"PostItem", 'String'>
   readonly price: Prisma.FieldRef<"PostItem", 'Decimal'>
+  readonly compareAtPrice: Prisma.FieldRef<"PostItem", 'Decimal'>
   readonly tag: Prisma.FieldRef<"PostItem", 'String'>
   readonly stock: Prisma.FieldRef<"PostItem", 'Int'>
   readonly imageUrl: Prisma.FieldRef<"PostItem", 'String'>

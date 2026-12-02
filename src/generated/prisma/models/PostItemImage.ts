@@ -447,14 +447,6 @@ export type PostItemImageUncheckedUpdateManyWithoutPostItemNestedInput = {
   deleteMany?: Prisma.PostItemImageScalarWhereInput | Prisma.PostItemImageScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type PostItemImageCreateWithoutPostItemInput = {
   id?: string
   imageUrl: string

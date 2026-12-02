@@ -23,6 +23,16 @@ export * from './enums.js';
  */
 export type User = Prisma.UserModel
 /**
+ * Model BuyerProfile
+ * 
+ */
+export type BuyerProfile = Prisma.BuyerProfileModel
+/**
+ * Model SavedCard
+ * 
+ */
+export type SavedCard = Prisma.SavedCardModel
+/**
  * Model RefreshSession
  * 
  */
@@ -52,3 +62,8 @@ export type Order = Prisma.OrderModel
  * 
  */
 export type OrderItem = Prisma.OrderItemModel
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel

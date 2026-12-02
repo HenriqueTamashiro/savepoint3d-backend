@@ -193,6 +193,8 @@ export type UserWhereInput = {
   posts?: Prisma.PostsListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   refreshSessions?: Prisma.RefreshSessionListRelationFilter
+  buyerProfile?: Prisma.XOR<Prisma.BuyerProfileNullableScalarRelationFilter, Prisma.BuyerProfileWhereInput> | null
+  savedCards?: Prisma.SavedCardListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -205,6 +207,8 @@ export type UserOrderByWithRelationInput = {
   posts?: Prisma.PostsOrderByRelationAggregateInput
   orders?: Prisma.OrderOrderByRelationAggregateInput
   refreshSessions?: Prisma.RefreshSessionOrderByRelationAggregateInput
+  buyerProfile?: Prisma.BuyerProfileOrderByWithRelationInput
+  savedCards?: Prisma.SavedCardOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -220,6 +224,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   posts?: Prisma.PostsListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   refreshSessions?: Prisma.RefreshSessionListRelationFilter
+  buyerProfile?: Prisma.XOR<Prisma.BuyerProfileNullableScalarRelationFilter, Prisma.BuyerProfileWhereInput> | null
+  savedCards?: Prisma.SavedCardListRelationFilter
 }, "id" | "user">
 
 export type UserOrderByWithAggregationInput = {
@@ -256,6 +262,8 @@ export type UserCreateInput = {
   posts?: Prisma.PostsCreateNestedManyWithoutAuthorInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput
+  buyerProfile?: Prisma.BuyerProfileCreateNestedOneWithoutUserInput
+  savedCards?: Prisma.SavedCardCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -268,6 +276,8 @@ export type UserUncheckedCreateInput = {
   posts?: Prisma.PostsUncheckedCreateNestedManyWithoutAuthorInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput
+  buyerProfile?: Prisma.BuyerProfileUncheckedCreateNestedOneWithoutUserInput
+  savedCards?: Prisma.SavedCardUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -280,6 +290,8 @@ export type UserUpdateInput = {
   posts?: Prisma.PostsUpdateManyWithoutAuthorNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput
+  buyerProfile?: Prisma.BuyerProfileUpdateOneWithoutUserNestedInput
+  savedCards?: Prisma.SavedCardUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -292,6 +304,8 @@ export type UserUncheckedUpdateInput = {
   posts?: Prisma.PostsUncheckedUpdateManyWithoutAuthorNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput
+  buyerProfile?: Prisma.BuyerProfileUncheckedUpdateOneWithoutUserNestedInput
+  savedCards?: Prisma.SavedCardUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -369,6 +383,34 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type UserCreateNestedOneWithoutBuyerProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBuyerProfileInput, Prisma.UserUncheckedCreateWithoutBuyerProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBuyerProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutBuyerProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBuyerProfileInput, Prisma.UserUncheckedCreateWithoutBuyerProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBuyerProfileInput
+  upsert?: Prisma.UserUpsertWithoutBuyerProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBuyerProfileInput, Prisma.UserUpdateWithoutBuyerProfileInput>, Prisma.UserUncheckedUpdateWithoutBuyerProfileInput>
+}
+
+export type UserCreateNestedOneWithoutSavedCardsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSavedCardsInput, Prisma.UserUncheckedCreateWithoutSavedCardsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSavedCardsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSavedCardsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSavedCardsInput, Prisma.UserUncheckedCreateWithoutSavedCardsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSavedCardsInput
+  upsert?: Prisma.UserUpsertWithoutSavedCardsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSavedCardsInput, Prisma.UserUpdateWithoutSavedCardsInput>, Prisma.UserUncheckedUpdateWithoutSavedCardsInput>
+}
+
 export type UserCreateNestedOneWithoutRefreshSessionsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutRefreshSessionsInput, Prisma.UserUncheckedCreateWithoutRefreshSessionsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutRefreshSessionsInput
@@ -411,6 +453,142 @@ export type UserUpdateOneRequiredWithoutOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOrdersInput, Prisma.UserUpdateWithoutOrdersInput>, Prisma.UserUncheckedUpdateWithoutOrdersInput>
 }
 
+export type UserCreateWithoutBuyerProfileInput = {
+  id?: string
+  user: string
+  role?: $Enums.RolesTypes
+  hashedPassword: string
+  blocked?: boolean
+  deletedAt?: Date | string | null
+  posts?: Prisma.PostsCreateNestedManyWithoutAuthorInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput
+  savedCards?: Prisma.SavedCardCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutBuyerProfileInput = {
+  id?: string
+  user: string
+  role?: $Enums.RolesTypes
+  hashedPassword: string
+  blocked?: boolean
+  deletedAt?: Date | string | null
+  posts?: Prisma.PostsUncheckedCreateNestedManyWithoutAuthorInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput
+  savedCards?: Prisma.SavedCardUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutBuyerProfileInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBuyerProfileInput, Prisma.UserUncheckedCreateWithoutBuyerProfileInput>
+}
+
+export type UserUpsertWithoutBuyerProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBuyerProfileInput, Prisma.UserUncheckedUpdateWithoutBuyerProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBuyerProfileInput, Prisma.UserUncheckedCreateWithoutBuyerProfileInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBuyerProfileInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBuyerProfileInput, Prisma.UserUncheckedUpdateWithoutBuyerProfileInput>
+}
+
+export type UserUpdateWithoutBuyerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  user?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
+  hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  posts?: Prisma.PostsUpdateManyWithoutAuthorNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput
+  savedCards?: Prisma.SavedCardUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBuyerProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  user?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
+  hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  posts?: Prisma.PostsUncheckedUpdateManyWithoutAuthorNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput
+  savedCards?: Prisma.SavedCardUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSavedCardsInput = {
+  id?: string
+  user: string
+  role?: $Enums.RolesTypes
+  hashedPassword: string
+  blocked?: boolean
+  deletedAt?: Date | string | null
+  posts?: Prisma.PostsCreateNestedManyWithoutAuthorInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput
+  buyerProfile?: Prisma.BuyerProfileCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSavedCardsInput = {
+  id?: string
+  user: string
+  role?: $Enums.RolesTypes
+  hashedPassword: string
+  blocked?: boolean
+  deletedAt?: Date | string | null
+  posts?: Prisma.PostsUncheckedCreateNestedManyWithoutAuthorInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput
+  buyerProfile?: Prisma.BuyerProfileUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSavedCardsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSavedCardsInput, Prisma.UserUncheckedCreateWithoutSavedCardsInput>
+}
+
+export type UserUpsertWithoutSavedCardsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSavedCardsInput, Prisma.UserUncheckedUpdateWithoutSavedCardsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSavedCardsInput, Prisma.UserUncheckedCreateWithoutSavedCardsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSavedCardsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSavedCardsInput, Prisma.UserUncheckedUpdateWithoutSavedCardsInput>
+}
+
+export type UserUpdateWithoutSavedCardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  user?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
+  hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  posts?: Prisma.PostsUpdateManyWithoutAuthorNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput
+  buyerProfile?: Prisma.BuyerProfileUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSavedCardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  user?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesTypesFieldUpdateOperationsInput | $Enums.RolesTypes
+  hashedPassword?: Prisma.StringFieldUpdateOperationsInput | string
+  blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  posts?: Prisma.PostsUncheckedUpdateManyWithoutAuthorNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput
+  buyerProfile?: Prisma.BuyerProfileUncheckedUpdateOneWithoutUserNestedInput
+}
+
 export type UserCreateWithoutRefreshSessionsInput = {
   id?: string
   user: string
@@ -420,6 +598,8 @@ export type UserCreateWithoutRefreshSessionsInput = {
   deletedAt?: Date | string | null
   posts?: Prisma.PostsCreateNestedManyWithoutAuthorInput
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  buyerProfile?: Prisma.BuyerProfileCreateNestedOneWithoutUserInput
+  savedCards?: Prisma.SavedCardCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRefreshSessionsInput = {
@@ -431,6 +611,8 @@ export type UserUncheckedCreateWithoutRefreshSessionsInput = {
   deletedAt?: Date | string | null
   posts?: Prisma.PostsUncheckedCreateNestedManyWithoutAuthorInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  buyerProfile?: Prisma.BuyerProfileUncheckedCreateNestedOneWithoutUserInput
+  savedCards?: Prisma.SavedCardUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRefreshSessionsInput = {
@@ -458,6 +640,8 @@ export type UserUpdateWithoutRefreshSessionsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   posts?: Prisma.PostsUpdateManyWithoutAuthorNestedInput
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  buyerProfile?: Prisma.BuyerProfileUpdateOneWithoutUserNestedInput
+  savedCards?: Prisma.SavedCardUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRefreshSessionsInput = {
@@ -469,6 +653,8 @@ export type UserUncheckedUpdateWithoutRefreshSessionsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   posts?: Prisma.PostsUncheckedUpdateManyWithoutAuthorNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  buyerProfile?: Prisma.BuyerProfileUncheckedUpdateOneWithoutUserNestedInput
+  savedCards?: Prisma.SavedCardUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPostsInput = {
@@ -480,6 +666,8 @@ export type UserCreateWithoutPostsInput = {
   deletedAt?: Date | string | null
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput
+  buyerProfile?: Prisma.BuyerProfileCreateNestedOneWithoutUserInput
+  savedCards?: Prisma.SavedCardCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPostsInput = {
@@ -491,6 +679,8 @@ export type UserUncheckedCreateWithoutPostsInput = {
   deletedAt?: Date | string | null
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput
+  buyerProfile?: Prisma.BuyerProfileUncheckedCreateNestedOneWithoutUserInput
+  savedCards?: Prisma.SavedCardUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPostsInput = {
@@ -518,6 +708,8 @@ export type UserUpdateWithoutPostsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput
+  buyerProfile?: Prisma.BuyerProfileUpdateOneWithoutUserNestedInput
+  savedCards?: Prisma.SavedCardUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPostsInput = {
@@ -529,6 +721,8 @@ export type UserUncheckedUpdateWithoutPostsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput
+  buyerProfile?: Prisma.BuyerProfileUncheckedUpdateOneWithoutUserNestedInput
+  savedCards?: Prisma.SavedCardUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOrdersInput = {
@@ -540,6 +734,8 @@ export type UserCreateWithoutOrdersInput = {
   deletedAt?: Date | string | null
   posts?: Prisma.PostsCreateNestedManyWithoutAuthorInput
   refreshSessions?: Prisma.RefreshSessionCreateNestedManyWithoutUserInput
+  buyerProfile?: Prisma.BuyerProfileCreateNestedOneWithoutUserInput
+  savedCards?: Prisma.SavedCardCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOrdersInput = {
@@ -551,6 +747,8 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   deletedAt?: Date | string | null
   posts?: Prisma.PostsUncheckedCreateNestedManyWithoutAuthorInput
   refreshSessions?: Prisma.RefreshSessionUncheckedCreateNestedManyWithoutUserInput
+  buyerProfile?: Prisma.BuyerProfileUncheckedCreateNestedOneWithoutUserInput
+  savedCards?: Prisma.SavedCardUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOrdersInput = {
@@ -578,6 +776,8 @@ export type UserUpdateWithoutOrdersInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   posts?: Prisma.PostsUpdateManyWithoutAuthorNestedInput
   refreshSessions?: Prisma.RefreshSessionUpdateManyWithoutUserNestedInput
+  buyerProfile?: Prisma.BuyerProfileUpdateOneWithoutUserNestedInput
+  savedCards?: Prisma.SavedCardUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -589,6 +789,8 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   posts?: Prisma.PostsUncheckedUpdateManyWithoutAuthorNestedInput
   refreshSessions?: Prisma.RefreshSessionUncheckedUpdateManyWithoutUserNestedInput
+  buyerProfile?: Prisma.BuyerProfileUncheckedUpdateOneWithoutUserNestedInput
+  savedCards?: Prisma.SavedCardUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -600,12 +802,14 @@ export type UserCountOutputType = {
   posts: number
   orders: number
   refreshSessions: number
+  savedCards: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   posts?: boolean | UserCountOutputTypeCountPostsArgs
   orders?: boolean | UserCountOutputTypeCountOrdersArgs
   refreshSessions?: boolean | UserCountOutputTypeCountRefreshSessionsArgs
+  savedCards?: boolean | UserCountOutputTypeCountSavedCardsArgs
 }
 
 /**
@@ -639,6 +843,13 @@ export type UserCountOutputTypeCountRefreshSessionsArgs<ExtArgs extends runtime.
   where?: Prisma.RefreshSessionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSavedCardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SavedCardWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -650,6 +861,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   posts?: boolean | Prisma.User$postsArgs<ExtArgs>
   orders?: boolean | Prisma.User$ordersArgs<ExtArgs>
   refreshSessions?: boolean | Prisma.User$refreshSessionsArgs<ExtArgs>
+  buyerProfile?: boolean | Prisma.User$buyerProfileArgs<ExtArgs>
+  savedCards?: boolean | Prisma.User$savedCardsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -685,6 +898,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   posts?: boolean | Prisma.User$postsArgs<ExtArgs>
   orders?: boolean | Prisma.User$ordersArgs<ExtArgs>
   refreshSessions?: boolean | Prisma.User$refreshSessionsArgs<ExtArgs>
+  buyerProfile?: boolean | Prisma.User$buyerProfileArgs<ExtArgs>
+  savedCards?: boolean | Prisma.User$savedCardsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -696,6 +911,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     posts: Prisma.$PostsPayload<ExtArgs>[]
     orders: Prisma.$OrderPayload<ExtArgs>[]
     refreshSessions: Prisma.$RefreshSessionPayload<ExtArgs>[]
+    buyerProfile: Prisma.$BuyerProfilePayload<ExtArgs> | null
+    savedCards: Prisma.$SavedCardPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1101,6 +1318,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   posts<T extends Prisma.User$postsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$postsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orders<T extends Prisma.User$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   refreshSessions<T extends Prisma.User$refreshSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$refreshSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefreshSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  buyerProfile<T extends Prisma.User$buyerProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$buyerProfileArgs<ExtArgs>>): Prisma.Prisma__BuyerProfileClient<runtime.Types.Result.GetResult<Prisma.$BuyerProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  savedCards<T extends Prisma.User$savedCardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$savedCardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SavedCardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1598,6 +1817,49 @@ export type User$refreshSessionsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.RefreshSessionScalarFieldEnum | Prisma.RefreshSessionScalarFieldEnum[]
+}
+
+/**
+ * User.buyerProfile
+ */
+export type User$buyerProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BuyerProfile
+   */
+  select?: Prisma.BuyerProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BuyerProfile
+   */
+  omit?: Prisma.BuyerProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BuyerProfileInclude<ExtArgs> | null
+  where?: Prisma.BuyerProfileWhereInput
+}
+
+/**
+ * User.savedCards
+ */
+export type User$savedCardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SavedCard
+   */
+  select?: Prisma.SavedCardSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SavedCard
+   */
+  omit?: Prisma.SavedCardOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SavedCardInclude<ExtArgs> | null
+  where?: Prisma.SavedCardWhereInput
+  orderBy?: Prisma.SavedCardOrderByWithRelationInput | Prisma.SavedCardOrderByWithRelationInput[]
+  cursor?: Prisma.SavedCardWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SavedCardScalarFieldEnum | Prisma.SavedCardScalarFieldEnum[]
 }
 
 /**

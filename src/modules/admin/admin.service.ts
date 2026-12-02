@@ -10,6 +10,18 @@ import type { CreateAdminProductDto, UpdateAdminProductDto } from './dto/admin-p
 import type { UpdateAdminOrderDto } from './dto/admin-order.dto';
 import type { UpdateAdminUserDto } from './dto/admin-user.dto';
 
+// O preço "De" só faz sentido se for maior que o preço atual: evita um selo
+// OFERTA com desconto falso (ou negativo) na página do produto.
+function assertCompareAtPrice(
+  price: Prisma.Decimal | string,
+  compareAtPrice: Prisma.Decimal | string | null | undefined,
+) {
+  if (compareAtPrice === null || compareAtPrice === undefined) return;
+  if (new Prisma.Decimal(compareAtPrice).lte(price)) {
+    throw new BadRequestException('O preço anterior precisa ser maior que o preço atual');
+  }
+}
+
 @Injectable()
 export class AdminService {
   constructor(private readonly prisma: PrismaService) {}
@@ -38,6 +50,7 @@ export class AdminService {
       });
       postId = catalog.id;
     }
+    assertCompareAtPrice(dto.price, dto.compareAtPrice);
     const { galleryImages, ...fields } = dto;
     return this.prisma.postItem.create({
       data: {
@@ -54,6 +67,11 @@ export class AdminService {
   async updateProduct(productId: string, dto: UpdateAdminProductDto) {
     const product = await this.prisma.postItem.findUnique({ where: { id: productId } });
     if (!product) throw new NotFoundException('Produto não encontrado');
+    // Compara com o que vai ficar salvo: valor novo se veio no PATCH, senão o atual
+    assertCompareAtPrice(
+      dto.price ?? product.price,
+      dto.compareAtPrice !== undefined ? dto.compareAtPrice : product.compareAtPrice,
+    );
     const { galleryImages, ...fields } = dto;
     return this.prisma.postItem.update({
       where: { id: productId },

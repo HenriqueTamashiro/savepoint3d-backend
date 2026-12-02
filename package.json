@@ -15,6 +15,7 @@
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
+    "deploy:main": "git add . && git commit -m \"deploy master\" && git push && git checkout master && git merge dev && git push && git checkout dev",
     "prisma:generate:dev": "prisma generate --config prisma.config.dev.ts",
     "prisma:push:dev": "prisma db push --config prisma.config.dev.ts",
     "prisma:migrate:dev": "prisma migrate dev --config prisma.config.dev.ts",

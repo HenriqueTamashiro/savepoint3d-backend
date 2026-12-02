@@ -52,12 +52,15 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  BuyerProfile: 'BuyerProfile',
+  SavedCard: 'SavedCard',
   RefreshSession: 'RefreshSession',
   Posts: 'Posts',
   PostItem: 'PostItem',
   PostItemImage: 'PostItemImage',
   Order: 'Order',
-  OrderItem: 'OrderItem'
+  OrderItem: 'OrderItem',
+  Payment: 'Payment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -86,6 +89,39 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const BuyerProfileScalarFieldEnum = {
+  userId: 'userId',
+  customerName: 'customerName',
+  customerCpf: 'customerCpf',
+  customerPhone: 'customerPhone',
+  shippingZip: 'shippingZip',
+  shippingStreet: 'shippingStreet',
+  shippingNumber: 'shippingNumber',
+  shippingComplement: 'shippingComplement',
+  shippingDistrict: 'shippingDistrict',
+  shippingCity: 'shippingCity',
+  shippingState: 'shippingState',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BuyerProfileScalarFieldEnum = (typeof BuyerProfileScalarFieldEnum)[keyof typeof BuyerProfileScalarFieldEnum]
+
+
+export const SavedCardScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  providerCardId: 'providerCardId',
+  brand: 'brand',
+  lastDigits: 'lastDigits',
+  expMonth: 'expMonth',
+  expYear: 'expYear',
+  createdAt: 'createdAt'
+} as const
+
+export type SavedCardScalarFieldEnum = (typeof SavedCardScalarFieldEnum)[keyof typeof SavedCardScalarFieldEnum]
 
 
 export const RefreshSessionScalarFieldEnum = {
@@ -127,6 +163,7 @@ export const PostItemScalarFieldEnum = {
   scale: 'scale',
   material: 'material',
   price: 'price',
+  compareAtPrice: 'compareAtPrice',
   tag: 'tag',
   stock: 'stock',
   imageUrl: 'imageUrl',
@@ -163,7 +200,17 @@ export const OrderScalarFieldEnum = {
   total: 'total',
   stockRestoredAt: 'stockRestoredAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  customerName: 'customerName',
+  customerCpf: 'customerCpf',
+  customerPhone: 'customerPhone',
+  shippingZip: 'shippingZip',
+  shippingStreet: 'shippingStreet',
+  shippingNumber: 'shippingNumber',
+  shippingComplement: 'shippingComplement',
+  shippingDistrict: 'shippingDistrict',
+  shippingCity: 'shippingCity',
+  shippingState: 'shippingState'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
@@ -181,6 +228,29 @@ export const OrderItemScalarFieldEnum = {
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  method: 'method',
+  status: 'status',
+  provider: 'provider',
+  providerPaymentId: 'providerPaymentId',
+  amount: 'amount',
+  installments: 'installments',
+  pixCopyPaste: 'pixCopyPaste',
+  pixQrCodeBase64: 'pixQrCodeBase64',
+  expiresAt: 'expiresAt',
+  cardBrand: 'cardBrand',
+  cardLastDigits: 'cardLastDigits',
+  failureReason: 'failureReason',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
 export const SortOrder = {

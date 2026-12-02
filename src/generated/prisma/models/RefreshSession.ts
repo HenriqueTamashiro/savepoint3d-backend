@@ -403,10 +403,6 @@ export type RefreshSessionUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.RefreshSessionScalarWhereInput | Prisma.RefreshSessionScalarWhereInput[]
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
 export type RefreshSessionCreateWithoutUserInput = {
   id?: string
   tokenHash: string
