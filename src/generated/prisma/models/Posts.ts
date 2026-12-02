@@ -503,10 +503,6 @@ export type PostsUncheckedUpdateManyWithoutAuthorNestedInput = {
   deleteMany?: Prisma.PostsScalarWhereInput | Prisma.PostsScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type EnumPostTypeFieldUpdateOperationsInput = {
   set?: $Enums.PostType
 }

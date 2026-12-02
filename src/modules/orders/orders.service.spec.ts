@@ -4,6 +4,19 @@ import { OrdersService } from './orders.service';
 describe('OrdersService - invariantes de criação', () => {
   const dto = {
     items: [{ productId: 'produto-1', quantity: 2 }],
+    customer: {
+      name: 'Marina Souza',
+      cpf: '52998224725',
+      phone: '11987654321',
+    },
+    shipping: {
+      zip: '01310100',
+      street: 'Avenida Paulista',
+      number: '1000',
+      district: 'Bela Vista',
+      city: 'São Paulo',
+      state: 'SP',
+    },
   };
 
   it('reutiliza o pedido existente para a mesma chave de idempotência', async () => {

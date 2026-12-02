@@ -69,3 +69,42 @@ describe('AdminService - transições de pedido', () => {
     expect(transaction.order.updateMany).not.toHaveBeenCalled();
   });
 });
+
+describe('AdminService - preço anterior (selo OFERTA)', () => {
+  function serviceWith(product: { price: string; compareAtPrice: string | null }) {
+    const prisma = {
+      postItem: {
+        findUnique: jest.fn().mockResolvedValue({ id: 'produto-1', ...product }),
+        update: jest.fn().mockResolvedValue({ id: 'produto-1' }),
+      },
+    };
+    return { service: new AdminService(prisma as never), prisma };
+  }
+
+  it('aceita preço anterior maior que o preço atual', async () => {
+    const { service, prisma } = serviceWith({ price: '899.90', compareAtPrice: null });
+    await service.updateProduct('produto-1', { compareAtPrice: '1099.90' });
+    expect(prisma.postItem.update).toHaveBeenCalled();
+  });
+
+  it('rejeita preço anterior igual ou menor que o preço atual', async () => {
+    const { service, prisma } = serviceWith({ price: '899.90', compareAtPrice: null });
+    await expect(
+      service.updateProduct('produto-1', { compareAtPrice: '899.90' }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(prisma.postItem.update).not.toHaveBeenCalled();
+  });
+
+  it('rejeita novo preço que passa do preço anterior já salvo', async () => {
+    const { service } = serviceWith({ price: '899.90', compareAtPrice: '1099.90' });
+    await expect(
+      service.updateProduct('produto-1', { price: '1200.00' }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it('permite remover o preço anterior com null', async () => {
+    const { service, prisma } = serviceWith({ price: '899.90', compareAtPrice: '1099.90' });
+    await service.updateProduct('produto-1', { price: '1200.00', compareAtPrice: null });
+    expect(prisma.postItem.update).toHaveBeenCalled();
+  });
+});

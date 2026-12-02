@@ -12,6 +12,8 @@ import {
 } from 'class-validator';
 import { ItemType } from '../../../generated/prisma/enums';
 
+const PRICE_PATTERN = /^(?:0\.(?:0[1-9]|[1-9]\d?)|[1-9]\d{0,9}(?:\.\d{1,2})?)$/;
+
 export class CreateAdminProductDto extends ProductGalleryDto {
   @IsOptional() @IsString() postId?: string;
   @IsString() @MaxLength(100) category: string;
@@ -21,8 +23,13 @@ export class CreateAdminProductDto extends ProductGalleryDto {
   @IsOptional() @IsString() @MaxLength(100) material?: string;
   @IsDecimal({ decimal_digits: '0,2' })
   @MaxLength(13)
-  @Matches(/^(?:0\.(?:0[1-9]|[1-9]\d?)|[1-9]\d{0,9}(?:\.\d{1,2})?)$/)
+  @Matches(PRICE_PATTERN)
   price: string;
+  @IsOptional()
+  @IsDecimal({ decimal_digits: '0,2' })
+  @MaxLength(13)
+  @Matches(PRICE_PATTERN)
+  compareAtPrice?: string | null;
   @IsOptional() @IsString() @MaxLength(100) tag?: string;
   @IsOptional() @IsInt() @Min(0) stock?: number | null;
   @IsOptional() @IsString() imageUrl?: string;
@@ -39,8 +46,13 @@ export class UpdateAdminProductDto extends ProductGalleryDto {
   @IsOptional()
   @IsDecimal({ decimal_digits: '0,2' })
   @MaxLength(13)
-  @Matches(/^(?:0\.(?:0[1-9]|[1-9]\d?)|[1-9]\d{0,9}(?:\.\d{1,2})?)$/)
+  @Matches(PRICE_PATTERN)
   price?: string;
+  @IsOptional()
+  @IsDecimal({ decimal_digits: '0,2' })
+  @MaxLength(13)
+  @Matches(PRICE_PATTERN)
+  compareAtPrice?: string | null;
   @IsOptional() @IsString() @MaxLength(100) tag?: string;
   @IsOptional() @IsInt() @Min(0) stock?: number | null;
   @IsOptional() @IsString() imageUrl?: string;

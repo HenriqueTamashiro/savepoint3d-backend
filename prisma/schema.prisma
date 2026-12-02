@@ -43,6 +43,18 @@ enum OrderStatus {
   CANCELLED
 }
 
+enum PaymentMethod {
+  PIX
+  CARD
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  EXPIRED
+}
+
 model User {
   id             String     @id @default(ulid())
   user           String     @unique
@@ -54,6 +66,48 @@ model User {
   posts           Posts[]
   orders          Order[]
   refreshSessions RefreshSession[]
+  buyerProfile    BuyerProfile?
+  savedCards      SavedCard[]
+}
+
+// Dados de comprador que o próprio usuário pode editar em "Meus dados".
+// Preenchem o próximo checkout. Os pedidos guardam a própria cópia (o que
+// foi usado naquela compra), que não muda quando este perfil muda.
+model BuyerProfile {
+  userId             String   @id
+  customerName       String
+  customerCpf        String
+  customerPhone      String
+  shippingZip        String
+  shippingStreet     String
+  shippingNumber     String
+  shippingComplement String?
+  shippingDistrict   String
+  shippingCity       String
+  shippingState      String
+  updatedAt          DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Cartão salvo com consentimento do titular. Nunca guarda número nem CVV:
+// só a referência do cartão no gateway (providerCardId) e o que aparece na
+// tela (bandeira, 4 últimos dígitos, validade). createdAt = data do consentimento.
+model SavedCard {
+  id             String   @id @default(uuid())
+  userId         String
+  provider       String
+  providerCardId String
+  brand          String
+  lastDigits     String
+  expMonth       Int
+  expYear        Int
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerCardId])
+  @@index([userId])
 }
 
 model RefreshSession {
@@ -89,22 +143,24 @@ model Posts {
 }
 
 model PostItem {
-  id            String    @id @default(uuid())
-  postId        String
-  category      String
-  categoryLabel String?
-  name          String?
-  scale         String?
-  material      String?
-  price         Decimal   @db.Decimal(12, 2)
-  tag           String?
-  stock         Int?
-  imageUrl      String?
-  alt           String?
-  location      ItemType?
-  active        Boolean   @default(true)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @default(now()) @updatedAt
+  id             String    @id @default(uuid())
+  postId         String
+  category       String
+  categoryLabel  String?
+  name           String?
+  scale          String?
+  material       String?
+  price          Decimal   @db.Decimal(12, 2)
+  // Preço "De" real, usado no selo OFERTA. Só aparece quando for maior que price.
+  compareAtPrice Decimal?  @db.Decimal(12, 2)
+  tag            String?
+  stock          Int?
+  imageUrl       String?
+  alt            String?
+  location       ItemType?
+  active         Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @default(now()) @updatedAt
 
   post          Posts           @relation(fields: [postId], references: [id], onDelete: Cascade)
   orderItems    OrderItem[]
@@ -126,22 +182,36 @@ model PostItemImage {
 }
 
 model Order {
-  id        String      @id @default(uuid())
-  userId    String
-  idempotencyKey String
-  status    OrderStatus @default(PENDING)
-  subtotal  Decimal     @db.Decimal(12, 2)
-  discount  Decimal     @default(0) @db.Decimal(12, 2)
-  total     Decimal     @db.Decimal(12, 2)
+  id              String      @id @default(uuid())
+  userId          String
+  idempotencyKey  String
+  status          OrderStatus @default(PENDING)
+  subtotal        Decimal     @db.Decimal(12, 2)
+  discount        Decimal     @default(0) @db.Decimal(12, 2)
+  total           Decimal     @db.Decimal(12, 2)
   stockRestoredAt DateTime?
-  createdAt DateTime    @default(now())
-  updatedAt DateTime    @updatedAt
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
 
-  user  User        @relation(fields: [userId], references: [id])
-  items OrderItem[]
+  // Dados do comprador e da entrega. Opcionais no banco porque pedidos antigos
+  // não têm; o DTO de criação exige todos (menos o complemento).
+  customerName       String?
+  customerCpf        String? // só dígitos: "52998224725"
+  customerPhone      String? // só dígitos: "11987654321"
+  shippingZip        String? // só dígitos: "01310100"
+  shippingStreet     String?
+  shippingNumber     String?
+  shippingComplement String?
+  shippingDistrict   String?
+  shippingCity       String?
+  shippingState      String? // UF: "SP"
 
-  @@index([userId, createdAt])
+  user     User        @relation(fields: [userId], references: [id])
+  items    OrderItem[]
+  payments Payment[]
+
   @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt])
 }
 
 model OrderItem {
@@ -158,4 +228,31 @@ model OrderItem {
   product PostItem @relation(fields: [productId], references: [id])
 
   @@index([orderId])
+}
+
+// Uma tentativa de pagamento de um pedido. Um pedido pode ter várias
+// (ex.: um Pix que expirou e outro gerado depois), mas só uma vira PAID.
+model Payment {
+  id                String        @id @default(uuid())
+  orderId           String
+  method            PaymentMethod
+  status            PaymentStatus @default(PENDING)
+  provider          String // "fake", "mercadopago", "pagarme"...
+  providerPaymentId String? // id da cobrança no gateway
+  amount            Decimal       @db.Decimal(12, 2)
+  installments      Int           @default(1)
+  pixCopyPaste      String?
+  pixQrCodeBase64   String?
+  expiresAt         DateTime?
+  cardBrand         String?
+  cardLastDigits    String?
+  failureReason     String?
+  paidAt            DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerPaymentId])
+  @@index([orderId, createdAt])
 }
