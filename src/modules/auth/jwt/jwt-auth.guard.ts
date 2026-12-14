@@ -8,7 +8,7 @@ import { JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
 import { PrismaService } from '../../../database/prisma.service';
 import type { JwtPayload } from './jwt-payload.interface';
-
+// import crypto from 'node:crypto';
 export interface AuthenticatedRequest extends Request {
   user?: JwtPayload;
 }
@@ -33,7 +33,13 @@ export class JwtAuthGuard implements CanActivate {
       const payload = await this.jwtService.verifyAsync<JwtPayload>(token);
       const user = await this.prismaService.user.findUnique({
         where: { id: payload.sub },
-        select: { id: true, user: true, role: true, blocked: true, deletedAt: true },
+        select: {
+          id: true,
+          user: true,
+          role: true,
+          blocked: true,
+          deletedAt: true,
+        },
       });
 
       if (!user || user.blocked || user.deletedAt) {

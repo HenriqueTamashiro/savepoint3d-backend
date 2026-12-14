@@ -90,6 +90,9 @@ export class PaymentsService {
     const installments =
       dto.method === PaymentMethod.CARD ? (dto.installments ?? 1) : 1;
     // 🔒 O valor cobrado vem do pedido salvo no banco, nunca do navegador.
+
+    //aqui é onde o pagamento ao ser criado, gera o seu próprio id
+    //e então usado como X-Idempotency-Key posteriormente no gateway
     const payment = await this.prisma.payment.create({
       data: {
         orderId: order.id,

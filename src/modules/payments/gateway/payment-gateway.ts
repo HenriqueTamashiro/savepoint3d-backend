@@ -12,7 +12,7 @@ export interface GatewayCustomer {
 }
 
 export interface PixChargeInput {
-  paymentId: string; // nosso id: vai como referência externa no gateway
+  paymentId: string; // id do pagamento
   amountInCents: number;
   description: string;
   customer: GatewayCustomer;
@@ -24,6 +24,14 @@ export interface PixCharge {
   copyPaste: string;
   qrCodeBase64: string | null;
   expiresAt: Date;
+}
+
+export interface MeliPixCharge {
+  id: string;
+  status: string;
+  qr_code: string;
+  qr_code_base64: string | null;
+  date_of_expiration: Date;
 }
 
 // De onde vem o cartão: um token novo (gerado no navegador pelo SDK do
