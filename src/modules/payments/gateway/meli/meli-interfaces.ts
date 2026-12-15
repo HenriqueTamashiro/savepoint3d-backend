@@ -48,3 +48,5 @@ export interface MeliPixResp {
   };
 }
 export type MeliStatusKey = `${string}:${string}`;
+
+const test = {};
